@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>수업 방식 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF;color:#111418;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.035em}
@@ -18,10 +18,11 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
 .enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
-.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards}
 .stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(n+5){animation-delay:.2s}
+.shd{position:relative}.shd::before{content:"";position:absolute;inset:-60px;border:0 solid transparent;border-image:url(images/shadow.png) 100 fill / 100px stretch;z-index:-1;pointer-events:none}section,footer,header,main{isolation:isolate}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,33 +34,33 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 
 <header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #111418">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #111418; font-weight: 800; font-size: 19px; letter-spacing: -0.03em"><span aria-hidden="true" style="width: 26px; height: 26px; border: 3px solid #111418; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; background: #0B7A55"></span></span>네모과학</a>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #111418; font-weight: 800; font-size: 19px; letter-spacing: -0.03em"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 6px; border: 3px solid #111418; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 2px; background: #0B7A55"></span></span>네모과학</a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
 <a href="index.html" style="padding: 10px 12px; color: #5D646E">홈</a><a href="curriculum.html" style="padding: 10px 12px; color: #5D646E">커리큘럼</a><a href="class.html" style="padding: 10px 12px; color: #FFFFFF; font-weight: 700; background: #111418" aria-current="page">수업 방식</a><a href="high.html" style="padding: 10px 12px; color: #5D646E">고등부 · 입시</a><a href="about.html" style="padding: 10px 12px; color: #5D646E">원장 소개</a><a href="notice.html" style="padding: 10px 12px; color: #5D646E">공지</a>
-<a href="apply.html" style="margin-left: 10px; background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 12px 20px">상담 신청</a>
+<a href="apply.html" style="margin-left: 10px; background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 12px 20px; border-radius: 10px">상담 신청</a>
 </nav>
 </div>
 </header>
 
 <main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid #E3E6EA">
-<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0B7A55"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; background: #0B7A55; flex-shrink: 0"></span>수업 방식</span>
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0B7A55"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #0B7A55; flex-shrink: 0"></span>수업 방식</span>
 <h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">칠판, 노트, 숙지, 질문</h1></div>
 <div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: #5D646E">화면 대신 칠판으로 설명하고, 학생은 손으로 정리합니다. 이해할 때까지 묻고 답합니다.</p></div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px">
-<ol class="stagger" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418">
+<div class="shd" style=""><ol class="stagger" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418; border-radius: 18px; overflow: hidden">
 <template data-sc="for" list="{{ steps }}" as="s" hint-placeholder-count="4">
 <li style="aspect-ratio: 1 / 1; background: #FFFFFF; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
-<span class="num" style="width: 44px; height: 44px; background: {{ s.c }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ s.n }}</span>
+<span class="num" style="width: 44px; height: 44px; border-radius: 10px; background: {{ s.c }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ s.n }}</span>
 <span style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">{{ s.title }}</strong><span style="font-size: 15px; line-height: 1.6; color: #5D646E">{{ s.body }}</span></span>
 </li>
 </template>
-</ol>
+</ol></div>
 </section>
 <section style="background: #F4F5F7">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; line-height: 1.2">한 반에 한 줄,<br>모두가 보이는 인원</h2><p style="font-size: 17px; line-height: 1.75; color: #5D646E">일반반은 최대 8명. 입시 컨설팅을 함께 하는 고등부는 최대 3명입니다. 칸 하나가 학생 한 명입니다.</p>
-<div role="group" aria-label="반 선택" style="display: flex; border: 1px solid #111418; align-self: flex-start; margin-top: 8px"><template data-sc="for" list="{{ sizeTabs }}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></template></div></div>
+<div role="group" aria-label="반 선택" style="display: flex; border: 1px solid #111418; border-radius: 12px; overflow: hidden; align-self: flex-start; margin-top: 8px"><template data-sc="for" list="{{ sizeTabs }}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></template></div></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 440px">
 <template data-sc="for" list="{{ seats }}" as="c" hint-placeholder-count="8"><span style="{{ c.style }}"></span></template>
@@ -68,17 +69,17 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 </div>
 </div>
 </section>
-<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418">
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px"><div class="shd" style=""><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418; border-radius: 18px; overflow: hidden">
 <div style="background: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 20px; font-weight: 800">무학년제</strong><p style="font-size: 15px; line-height: 1.65; color: #5D646E">학년이 아니라 현재 단계에 맞춰 반을 정합니다.</p></div>
 <div style="background: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 20px; font-weight: 800">태도와 동기</strong><p style="font-size: 15px; line-height: 1.65; color: #5D646E">공부 자세, 동기부여, 인성까지 함께 지도합니다.</p></div>
 <div style="background: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 20px; font-weight: 800">오래 함께</strong><p style="font-size: 15px; line-height: 1.65; color: #5D646E">재원생은 보통 3~5년을 함께합니다.</p></div>
-</div></section>
+</div></div></section>
 </main>
 
 
 <footer style="width: 100%; background: #111418; color: #9AA1AB; font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 700">상담 문의</span><span class="num">010-9577-7469</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: #C7CCD3">커리큘럼</a><a href="class.html" style="color: #C7CCD3">수업 방식</a><a href="high.html" style="color: #C7CCD3">고등부 · 입시</a><a href="apply.html" style="color: #C7CCD3">상담 신청</a><a href="index.html" style="color: #C7CCD3">개인정보처리방침</a></div>
 </div>
@@ -200,7 +201,7 @@ class Component extends DCLogic {
   renderVals() {
     const steps = [['01', '칠판 수업', '원장이 칠판에 직접 쓰며 개념의 흐름을 설명합니다.', '#111418'], ['02', '노트 필기', '설명을 자기 손으로 정리하며 구조를 잡습니다.', '#111418'], ['03', '숙지', '정리한 내용을 외우고 스스로 설명할 수 있게 만듭니다.', '#111418'], ['04', '질의응답', '모르는 부분은 그 자리에서 묻고 끝까지 해결합니다.', '#0B7A55']].map(([n, title, body, c]) => ({ n, title, body, c }));
     const n = this.state.size;
-    const seats = Array.from({ length: 8 }, (_, i) => ({ style: 'aspect-ratio: 1 / 1; transition: background .3s, transform .3s; transition-delay: ' + (i * 0.03) + 's; ' + (i < n ? 'background: ' + (n === 3 ? '#0B7A55' : '#111418') + '; transform: scale(1)' : 'background: transparent; outline: 1px dashed #B8BEC6; outline-offset: -1px; transform: scale(0.9)') }));
+    const seats = Array.from({ length: 8 }, (_, i) => ({ style: 'aspect-ratio: 1 / 1; border-radius: 12px; transition: background .3s, transform .3s; transition-delay: ' + (i * 0.03) + 's; ' + (i < n ? 'background: ' + (n === 3 ? '#0B7A55' : '#111418') + '; transform: scale(1)' : 'background: transparent; outline: 1px dashed #B8BEC6; outline-offset: -1px; transform: scale(0.9)') }));
     const st = (on) => 'min-height: 44px; padding: 0 18px; border: 0; font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: #111418; color: #FFFFFF; font-weight: 700' : 'background: #FFFFFF; color: #5D646E');
     return { steps, seats, seatLabel: n === 8 ? '일반반 · 최대 8명' : '고등부 입시반 · 최대 3명', sizeTabs: [[8, '일반반'], [3, '고등부 입시반']].map(([v, label]) => ({ label, on: n === v ? 'true' : 'false', style: st(n === v), pick: () => this.setState({ size: v }) })) };
   }
