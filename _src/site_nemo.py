@@ -1,5 +1,5 @@
 import re, subprocess, os
-import mobile
+import mobile, sharednav
 P = 'dc/'
 MAP = {'NmHome':'index','NmCurriculum':'curriculum','NmClass':'class','NmHigh':'high','NmAbout':'about','NmNotice':'notice','NmLetter':'letter','NmApply':'apply'}
 T = {'NmHome':'주광호샘의 네모과학','NmCurriculum':'커리큘럼 · 네모과학','NmClass':'수업 방식 · 네모과학','NmHigh':'고등부 · 입시 · 네모과학','NmAbout':'원장 소개 · 네모과학','NmNotice':'공지 · 네모과학','NmLetter':'네모 레터 · 네모과학','NmApply':'상담 신청 · 네모과학'}
@@ -16,10 +16,14 @@ for name in MAP:
     s = open(P+name+'.dc.html').read()
     if name == 'NmHome': s = mobile.patch_home(s)
     s = s.replace('</helmet>', mobile.CSS + '\n</helmet>', 1)
-    s = re.sub(r'<dc-import name="NmNav" active="(\w+)"[^>]*></dc-import>', lambda m: nav(m.group(1)), s)
+    if name != 'NmHome': s = s.replace('</helmet>', sharednav.css() + '\n</helmet>', 1)
+    s = re.sub(r'<dc-import name="NmNav" active="(\w+)"[^>]*></dc-import>', lambda m: sharednav.card(m.group(1)), s)
     s = re.sub(r'<dc-import name="NmFooter"[^>]*></dc-import>', foot, s)
     s = s.replace('/_blob/e203d5612b047ae2e1921088771a5e58', 'images/jkh.png').replace('/_blob/8a848b14617252d4f5772e03967995e6', 'images/shadow.png')
     for k, v in MAP.items(): s = s.replace(k + '.dc.html', v + '.html')
     tmp = f'/tmp/{name}.dc.html'; open(tmp, 'w').write(s)
     subprocess.run(['python3', 'build.py', tmp, f'nemo/{MAP[name]}.html', T[name]], check=True, stdout=subprocess.DEVNULL)
+    if name != 'NmHome':
+        o = f'nemo/{MAP[name]}.html'; h = open(o).read(); assert h.count('</body>') == 1
+        open(o, 'w').write(h.replace('</body>', sharednav.SCRIPT + '\n</body>'))
 print(sorted(os.listdir('nemo')))
