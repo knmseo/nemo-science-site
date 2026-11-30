@@ -28,8 +28,8 @@ def patch_nav(nav_t):
 def patch_home(s):
     """Home page: hooks on the nav card and bento boxes + hamburger in the nav card's top row."""
     R = [
-        ('<section style="padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">',
-         '<section class="nm-homenav" style="padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">'),
+        ('<section style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">',
+         '<section class="nm-homenav" style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">'),
         ('<div class="shd"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">',
          '<div class="shd"><div class="nm-navcard" style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">'),
         ('<div class="stagger" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 236px',

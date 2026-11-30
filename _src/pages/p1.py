@@ -27,7 +27,7 @@ build('NmFooter','네모과학 — 푸터',1440,200,FOOTB,EMPTY_JS)
 
 ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 HOME = '''
-<section style="padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">
+<section style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">
 <div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
 <div style="position: relative; z-index: 3">
 <div class="shd"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">
