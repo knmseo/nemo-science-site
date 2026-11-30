@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커리큘럼 · 네모과학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#111418;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.035em}
+p{text-wrap:pretty;margin:0}
+a{color:#0B7A55;text-decoration:none}a:hover{color:#08603F}
+input,select{font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
+.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(n+5){animation-delay:.2s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+
+
+<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #111418">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #111418; font-weight: 800; font-size: 19px; letter-spacing: -0.03em"><span aria-hidden="true" style="width: 26px; height: 26px; border: 3px solid #111418; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; background: #0B7A55"></span></span>네모과학</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
+<a href="index.html" style="padding: 10px 12px; color: #5D646E">홈</a><a href="curriculum.html" style="padding: 10px 12px; color: #FFFFFF; font-weight: 700; background: #111418" aria-current="page">커리큘럼</a><a href="class.html" style="padding: 10px 12px; color: #5D646E">수업 방식</a><a href="high.html" style="padding: 10px 12px; color: #5D646E">고등부 · 입시</a><a href="about.html" style="padding: 10px 12px; color: #5D646E">원장 소개</a><a href="notice.html" style="padding: 10px 12px; color: #5D646E">공지</a>
+<a href="apply.html" style="margin-left: 10px; background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 12px 20px">상담 신청</a>
+</nav>
+</div>
+</header>
+
+<main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid #E3E6EA">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0B7A55"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; background: #0B7A55; flex-shrink: 0"></span>커리큘럼</span>
+<h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">학년이 아니라 단계로 배웁니다</h1></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: #5D646E">무학년제로 운영합니다. 학년과 상관없이 지금 단계부터 시작해, 수능 과학을 초·중등 시기에 마무리하는 것이 목표입니다.</p></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
+<div role="tablist" aria-label="단계 선택" style="display: flex; flex-wrap: wrap; border: 1px solid #111418; align-self: flex-start">
+<template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></template>
+</div>
+<div style="overflow: hidden"><div style="{{ trackStyle }}">
+<template data-sc="for" list="{{ stages }}" as="s" hint-placeholder-count="3">
+<div aria-hidden="{{ s.hidden }}" style="flex: 0 0 100%; min-width: 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418">
+<div style="{{ s.hero }}">
+<span class="num" style="font-size: 15px; font-weight: 700; opacity: 0.8">STEP {{ s.n }}</span>
+<strong style="font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.05em; line-height: 1">{{ s.title }}</strong>
+<span style="font-size: 16px; line-height: 1.6; opacity: 0.85">{{ s.lead }}</span>
+</div>
+<div style="background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 14px; font-weight: 700; color: #5D646E">이 단계에서 다루는 것</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<template data-sc="for" list="{{ s.topics }}" as="tp" hint-placeholder-count="4"><span style="aspect-ratio: 2 / 1; background: #F4F5F7; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 16px; font-weight: 700">{{ tp }}</span></template>
+</div>
+<span style="font-size: 15px; line-height: 1.6; color: #5D646E">{{ s.who }}</span>
+</div>
+</div>
+</template>
+</div></div>
+</section>
+<section style="background: #F4F5F7">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; line-height: 1.2">2028 수능부터,<br>과학은 통합과학입니다</h2>
+<p style="font-size: 17px; line-height: 1.75; color: #5D646E">2028학년도 대입 개편으로 수능 과학탐구 선택과목이 없어지고, 모든 학생이 통합과학으로 시험을 봅니다. 중등과학 → 통합과학 → 과탐Ⅰ 순서로 단계를 밟는 것이 더 중요해졌습니다.</p>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<h2 style="font-size: 28px; font-weight: 800">우리 아이는 어느 단계일까요?</h2>
+<a href="apply.html" style="background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 18px 28px">단계 상담 신청 →</a>
+</section>
+</main>
+
+
+<footer style="width: 100%; background: #111418; color: #9AA1AB; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 700">상담 문의</span><span class="num">010-9577-7469</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: #C7CCD3">커리큘럼</a><a href="class.html" style="color: #C7CCD3">수업 방식</a><a href="high.html" style="color: #C7CCD3">고등부 · 입시</a><a href="apply.html" style="color: #C7CCD3">상담 신청</a><a href="index.html" style="color: #C7CCD3">개인정보처리방침</a></div>
+</div>
+</footer>
+
+</template>
+<script>
+(function(){
+  class DCLogic {
+    constructor(props){ this.props = props || {}; this.state = {}; }
+    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
+    forceUpdate(){ schedule(); }
+  }
+  window.DCLogic = DCLogic;
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function look(path, scope){
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  }
+  const str = (v) => (v == null ? '' : String(v));
+  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
+  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+
+  /* ---- build a virtual copy of the page from the template ---- */
+  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
+  function renderNode(n, parent, scope){
+    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    if (n.localName === 'template' && n.dataset.sc){
+      if (n.dataset.sc === 'for'){
+        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
+        const as = n.getAttribute('as') || 'item';
+        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
+      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
+        renderChildren(n.content, parent, scope);
+      }
+      return;
+    }
+    const el = document.createElementNS(n.namespaceURI, n.localName);
+    el.__h = {};
+    for (const a of n.attributes){
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
+      if (m){
+        const v = look(m[1], scope);
+        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
+        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
+        if (v === false || v == null) continue;
+        el.setAttribute(a.name, str(v));
+      } else {
+        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
+      }
+    }
+    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
+    parent.appendChild(el);
+  }
+
+  /* ---- patch the live page in place, so nothing reloads ---- */
+  function bind(el, handlers){
+    el.__h = handlers; el.__b = el.__b || {};
+    for (const type in handlers){
+      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
+    }
+  }
+  function adopt(n){ // first mount of a new node: bind its handlers and value
+    if (n.nodeType !== 1) return n;
+    if (n.__h) bind(n, n.__h);
+    if (n.__val !== undefined) n.value = n.__val;
+    for (const c of n.childNodes) adopt(c);
+    return n;
+  }
+  function morph(o, n){
+    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    bind(o, n.__h || {});
+    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
+    morphChildren(o, n);
+  }
+  function morphChildren(op, np){
+    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
+    for (let i = 0; i < nc.length; i++){
+      const o = oc[i], n = nc[i];
+      if (!o){ op.appendChild(adopt(n)); continue; }
+      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
+        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
+        else morph(o, n);
+      } else op.replaceChild(adopt(n), o);
+    }
+    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
+  }
+
+  let comp, root, tpl, queued = false, composing = false;
+  document.addEventListener('compositionstart', () => { composing = true; });
+  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+  function render(){
+    const frag = document.createElement('div');
+    renderChildren(tpl.content, frag, comp.renderVals());
+    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
+    else morphChildren(root, frag);
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    root = document.getElementById('app'); tpl = document.getElementById('tpl');
+    comp = new window.Component({});
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  });
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0 }; }
+  renderVals() {
+    const tabStyle = (on) => 'min-height: 48px; padding: 0 20px; border: 0; font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: #111418; color: #FFFFFF; font-weight: 700' : 'background: transparent; color: #5D646E');
+    const track = (idx) => 'display: flex; gap: 48px; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform: translateX(calc(' + (-idx * 100) + '% - ' + (idx * 48) + 'px))';
+    const S = [
+      { n: '01', title: '중등과학', lead: '과학의 언어를 익히는 단계. 개념과 용어를 정확히 다집니다.', topics: ['물질과 에너지', '생명과 지구', '실험과 탐구', '개념 노트'], who: '초등 고학년부터 시작할 수 있습니다.', bg: '#FFFFFF', fg: '#111418' },
+      { n: '02', title: '통합과학', lead: '물리·화학·생명·지구를 하나의 흐름으로 엮습니다. 2028 수능 과학의 핵심입니다.', topics: ['물질과 규칙성', '시스템과 상호작용', '변화와 다양성', '환경과 에너지'], who: '중등과학을 마친 학생이 이어서 배웁니다.', bg: '#111418', fg: '#FFFFFF' },
+      { n: '03', title: '수능 과탐Ⅰ', lead: '물리학Ⅰ·화학Ⅰ·생명과학Ⅰ·지구과학Ⅰ로 수능 과학을 마무리합니다.', topics: ['물리학Ⅰ', '화학Ⅰ', '생명과학Ⅰ', '지구과학Ⅰ'], who: '통합과학까지 마친 학생의 마지막 단계입니다.', bg: '#0B7A55', fg: '#FFFFFF' }
+    ];
+    const i = this.state.i;
+    return {
+      tabs: S.map((s, k) => ({ label: s.n + ' ' + s.title, on: i === k ? 'true' : 'false', style: tabStyle(i === k), pick: () => this.setState({ i: k }) })),
+      trackStyle: track(i),
+      stages: S.map((s, k) => ({ ...s, hidden: i === k ? 'false' : 'true', hero: 'background: ' + s.bg + '; color: ' + s.fg + '; padding: 36px; min-height: 420px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 16px' }))
+    };
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>

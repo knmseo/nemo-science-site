@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주광호샘의 네모과학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#111418;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.035em}
+p{text-wrap:pretty;margin:0}
+a{color:#0B7A55;text-decoration:none}a:hover{color:#08603F}
+input,select{font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
+.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(n+5){animation-delay:.2s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+
+
+<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #111418">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #111418; font-weight: 800; font-size: 19px; letter-spacing: -0.03em"><span aria-hidden="true" style="width: 26px; height: 26px; border: 3px solid #111418; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; background: #0B7A55"></span></span>네모과학</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
+<a href="index.html" style="padding: 10px 12px; color: #FFFFFF; font-weight: 700; background: #111418" aria-current="page">홈</a><a href="curriculum.html" style="padding: 10px 12px; color: #5D646E">커리큘럼</a><a href="class.html" style="padding: 10px 12px; color: #5D646E">수업 방식</a><a href="high.html" style="padding: 10px 12px; color: #5D646E">고등부 · 입시</a><a href="about.html" style="padding: 10px 12px; color: #5D646E">원장 소개</a><a href="notice.html" style="padding: 10px 12px; color: #5D646E">공지</a>
+<a href="apply.html" style="margin-left: 10px; background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 12px 20px">상담 신청</a>
+</nav>
+</div>
+</header>
+
+<main class="enter">
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px 0">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #111418; border: 1px solid #111418">
+<div style="grid-column: span 2; grid-row: span 2; aspect-ratio: 1 / 1; overflow: hidden; background: #DDE2E0"><img src="images/jkh.png" alt="칠판 앞에서 수업하는 주광호 원장" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block"></div>
+<div style="grid-column: span 2; background: #FFFFFF; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0B7A55"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; background: #0B7A55; flex-shrink: 0"></span>대치동 · 2010년 개원</span>
+<h1 style="font-size: clamp(34px, 3.6vw, 50px); line-height: 1.15; font-weight: 800; letter-spacing: -0.045em">중등과학부터 수능 과탐까지, 네모 반듯하게 한 단계씩</h1>
+</div>
+<div style="aspect-ratio: 1 / 1; background: #0B7A55; color: #FFFFFF; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 14px; color: #CFEBDF">수업 정원</span>
+<span><strong class="num" style="display: block; font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.05em">8명</strong><span style="font-size: 15px; color: #CFEBDF">고등부 입시반은 3명</span></span>
+</div>
+<a href="apply.html" style="aspect-ratio: 1 / 1; background: #111418; color: #FFFFFF; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 14px; color: #9AA1AB">초등 고학년 – 고1 신규 모집</span>
+<span style="display: flex; justify-content: space-between; align-items: flex-end; font-size: 26px; font-weight: 800; letter-spacing: -0.03em">상담 신청<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+<p style="font-size: 18px; line-height: 1.75; color: #5D646E; max-width: 760px; padding: 28px 0 0">통합과학 1세대 강사 주광호 원장이 직접 가르칩니다. 학습만이 아니라 태도와 동기, 마음까지 함께 챙기는 학원입니다.</p>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">세 개의 네모, 수능 과학까지</h2>
+<a href="curriculum.html" style="font-size: 15px; font-weight: 700">커리큘럼 자세히 →</a>
+</div>
+<div class="stagger" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
+<template data-sc="for" list="{{ steps }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="{{ s.box }}"><span class="num" style="font-size: 15px; font-weight: 700">{{ s.n }}</span><strong style="font-size: {{ s.fs }}; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">{{ s.title }}</strong></div>
+<span style="font-size: 15px; color: #5D646E; max-width: 300px">{{ s.body }}</span>
+</div>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px 0">
+<div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid #111418; border-left: 1px solid #111418">
+<template data-sc="for" list="{{ quick }}" as="q" hint-placeholder-count="4">
+<a href="{{ q.href }}" style="aspect-ratio: 1 / 1; border-right: 1px solid #111418; border-bottom: 1px solid #111418; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #111418; background: #FFFFFF">
+<span class="num" style="font-size: 14px; font-weight: 700; color: #0B7A55">{{ q.n }}</span>
+<span style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em">{{ q.title }}</strong><span style="font-size: 15px; line-height: 1.6; color: #5D646E">{{ q.body }}</span></span>
+<span style="align-self: flex-end"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">공지</h2><a href="notice.html" style="font-size: 15px; font-weight: 700">전체 공지 →</a></div>
+<div style="display: flex; flex-direction: column">
+<template data-sc="for" list="{{ notices }}" as="n" hint-placeholder-count="3"><a href="notice.html" style="display: flex; align-items: center; gap: 14px; padding: 20px 0; border-top: 1px solid #E3E6EA; color: #111418; font-size: 17px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: #111418; flex-shrink: 0"></span><span style="flex: 1">{{ n.title }}</span><span class="num" style="color: #5D646E; font-size: 15px">{{ n.date }}</span></a></template>
+</div>
+</section>
+</main>
+
+
+<footer style="width: 100%; background: #111418; color: #9AA1AB; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 700">상담 문의</span><span class="num">010-9577-7469</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: #C7CCD3">커리큘럼</a><a href="class.html" style="color: #C7CCD3">수업 방식</a><a href="high.html" style="color: #C7CCD3">고등부 · 입시</a><a href="apply.html" style="color: #C7CCD3">상담 신청</a><a href="index.html" style="color: #C7CCD3">개인정보처리방침</a></div>
+</div>
+</footer>
+
+</template>
+<script>
+(function(){
+  class DCLogic {
+    constructor(props){ this.props = props || {}; this.state = {}; }
+    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
+    forceUpdate(){ schedule(); }
+  }
+  window.DCLogic = DCLogic;
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function look(path, scope){
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  }
+  const str = (v) => (v == null ? '' : String(v));
+  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
+  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+
+  /* ---- build a virtual copy of the page from the template ---- */
+  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
+  function renderNode(n, parent, scope){
+    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    if (n.localName === 'template' && n.dataset.sc){
+      if (n.dataset.sc === 'for'){
+        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
+        const as = n.getAttribute('as') || 'item';
+        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
+      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
+        renderChildren(n.content, parent, scope);
+      }
+      return;
+    }
+    const el = document.createElementNS(n.namespaceURI, n.localName);
+    el.__h = {};
+    for (const a of n.attributes){
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
+      if (m){
+        const v = look(m[1], scope);
+        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
+        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
+        if (v === false || v == null) continue;
+        el.setAttribute(a.name, str(v));
+      } else {
+        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
+      }
+    }
+    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
+    parent.appendChild(el);
+  }
+
+  /* ---- patch the live page in place, so nothing reloads ---- */
+  function bind(el, handlers){
+    el.__h = handlers; el.__b = el.__b || {};
+    for (const type in handlers){
+      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
+    }
+  }
+  function adopt(n){ // first mount of a new node: bind its handlers and value
+    if (n.nodeType !== 1) return n;
+    if (n.__h) bind(n, n.__h);
+    if (n.__val !== undefined) n.value = n.__val;
+    for (const c of n.childNodes) adopt(c);
+    return n;
+  }
+  function morph(o, n){
+    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    bind(o, n.__h || {});
+    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
+    morphChildren(o, n);
+  }
+  function morphChildren(op, np){
+    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
+    for (let i = 0; i < nc.length; i++){
+      const o = oc[i], n = nc[i];
+      if (!o){ op.appendChild(adopt(n)); continue; }
+      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
+        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
+        else morph(o, n);
+      } else op.replaceChild(adopt(n), o);
+    }
+    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
+  }
+
+  let comp, root, tpl, queued = false, composing = false;
+  document.addEventListener('compositionstart', () => { composing = true; });
+  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+  function render(){
+    const frag = document.createElement('div');
+    renderChildren(tpl.content, frag, comp.renderVals());
+    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
+    else morphChildren(root, frag);
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    root = document.getElementById('app'); tpl = document.getElementById('tpl');
+    comp = new window.Component({});
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  });
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [['01', '중등과학', '과학의 기본 개념과 용어를 다집니다.', 168], ['02', '통합과학', '물리·화학·생명·지구를 하나로 엮습니다.', 236], ['03', '수능 과탐Ⅰ', '물·화·생·지Ⅰ까지, 수능 과학을 마무리합니다.', 312]];
+    return {
+      steps: S.map(([n, title, body, size], i) => ({ n, title, body, fs: (18 + i * 6) + 'px', box: 'width: ' + size + 'px; height: ' + size + 'px; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; ' + (i === 2 ? 'background: #0B7A55; color: #FFFFFF' : i === 1 ? 'background: #111418; color: #FFFFFF' : 'background: #FFFFFF; color: #111418; border: 2px solid #111418') })),
+      quick: [
+        { n: '01', title: '커리큘럼', body: '무학년제 3단계. 내 단계부터 시작합니다.', href: 'curriculum.html' },
+        { n: '02', title: '수업 방식', body: '칠판 수업, 노트 필기, 숙지, 질의응답.', href: 'class.html' },
+        { n: '03', title: '고등부 · 입시', body: '내신반, 영재고 대비, 수능 집중 컨설팅.', href: 'high.html' },
+        { n: '04', title: '원장 소개', body: '과학 강의 30여 년, 통합과학 1세대.', href: 'about.html' }
+      ],
+      notices: [
+        { title: '[신규 원생 상담 일정 — 학원 확인 후 작성]', date: '—' },
+        { title: '[방학 특강 안내 — 학원 확인 후 작성]', date: '—' },
+        { title: '[고등부 내신 대비 일정 — 학원 확인 후 작성]', date: '—' }
+      ]
+    };
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>
