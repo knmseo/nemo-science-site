@@ -25,6 +25,99 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 .shd{position:relative}.shd::before{content:"";position:absolute;inset:-60px;border:0 solid transparent;border-image:url(images/shadow.png) 100 fill / 100px stretch;z-index:-1;pointer-events:none}section,footer,header,main{isolation:isolate}html,body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+.nm-m{display:none;position:relative}
+.nm-m summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111418}
+.nm-m summary::-webkit-details-marker{display:none}
+.nm-m:not(.nm-m-home) summary{width:42px;height:42px;border-radius:10px;border:1px solid #111418;box-sizing:border-box}
+.nm-m[open]:not(.nm-m-home) summary{background:#111418;color:#FFFFFF}
+.nm-m-home summary{width:44px;height:44px;border-left:1px solid #E3E6EA;box-sizing:border-box}
+.nm-m-home[open] summary{background:#111418;color:#FFFFFF}
+.nm-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(300px,calc(100vw - 24px));animation:drop .22s cubic-bezier(.2,.7,.2,1) backwards}
+.nm-panel-in{box-sizing:border-box;background:#FFFFFF;border:1px solid #E3E6EA;border-radius:16px;padding:8px;display:flex;flex-direction:column}
+.nm-m-home .nm-panel{right:-1px}
+.nm-panel a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;font-size:16px;font-weight:600;color:#111418}
+.nm-panel a>span{width:6px;height:6px;border-radius:2px;background:#C9CED5;flex-shrink:0}
+.nm-panel a[aria-current]{background:#F3F4F6;font-weight:800}
+.nm-panel a[aria-current]>span{background:#0B7A55}
+.nm-panel .nm-panel-cta{margin-top:6px;justify-content:center;background:#0B7A55;color:#FFFFFF;font-weight:800;padding:15px}
+.nm-panel .nm-panel-tel{justify-content:center;font-size:14px;color:#5D646E;padding:11px}
+@media (max-width: 900px){
+ /* inner-page header: slim + sticky, links into hamburger */
+ .nm-top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.96)!important;-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
+ .nm-top>div{padding:10px 16px!important;flex-wrap:nowrap!important}
+ .nm-links{display:none!important}
+ .nm-m{display:block}
+ /* home nav card */
+ .nm-homenav{position:sticky;top:0;z-index:40;padding:8px 12px 0!important}
+ .nm-navcard{overflow:visible!important}
+ .nm-navcard>div:first-child{border-bottom:0!important}
+ .nm-navcard>div:first-child>a:first-child{border-radius:17px 0 0 17px}
+ .nm-navcard>div:first-child>a[aria-label="상담 신청"]{display:none!important}
+ .nm-tabs,.nm-homenav [style*="top: calc(100% + 8px)"]{display:none!important}
+ /* home bento -> single column */
+ .nm-bento{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:12px!important}
+ .nm-bento>*{grid-column:1 / -1!important;grid-row:auto!important}
+ [style*="padding: 14px 12px 104px"]{padding:12px 12px 56px!important}
+ .nm-hero{height:min(560px,calc(100svh - 80px))}
+ .nm-hero a[aria-label="공지사항"]{top:12px!important;left:12px!important;right:12px!important}
+ .nm-hero [style*="left: 32px; right: 32px; bottom: 28px"]{left:20px!important;right:20px!important;bottom:20px!important;gap:18px!important}
+ .nm-hero h1{font-size:clamp(48px,15vw,68px)!important}
+ .nm-hero [style*="left: 32px"] > a{width:100%;justify-content:center;box-sizing:border-box}
+ .nm-cta{padding:24px 20px!important;gap:20px!important}
+ .nm-cta strong{font-size:24px!important}
+ .nm-cta>span:last-child{width:100%;display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important}
+ .nm-cta>span:last-child>span{justify-content:center;padding:16px!important;font-size:16px!important}
+ .nm-notice,.nm-cur,.nm-class,.nm-high{padding:22px 20px!important}
+ .nm-notice strong{font-size:22px!important}
+ .nm-notice [style*="grid-template-columns: 64px"]{grid-template-columns:auto minmax(0,1fr)!important;gap:12px!important;padding:15px 0!important}
+ .nm-notice [style*="grid-template-columns: 64px"]>span:nth-child(3){display:none}
+ .nm-notice [style*="grid-template-columns: 64px"]>span:nth-child(2){font-size:16px!important}
+ .nm-cur strong[style*="font-size: 24px"]{font-size:22px!important}
+ .nm-cur [style*="min-height: 210px"]{flex-direction:column!important;min-height:0!important;gap:6px!important}
+ .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden]){padding:14px 16px!important;gap:4px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px!important;align-items:baseline}
+ .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(1){grid-column:1 / -1}
+ .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>strong{font-size:20px!important}
+ .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(3){grid-column:1 / -1;grid-row:3}
+ .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(4){margin:0!important;grid-row:2;grid-column:2;text-align:right}
+ .nm-cur [style*="min-height: 210px"]>span[aria-hidden]{transform:rotate(90deg);height:20px}
+ .nm-cur>span:last-child{flex-wrap:wrap;gap:8px}
+ .nm-about{grid-template-columns:minmax(0,1fr)!important}
+ .nm-about>span:last-child{order:-1;height:260px}
+ .nm-about>span:first-child{padding:22px 20px!important}
+ .nm-about>span:first-child>span:last-child{margin-top:8px!important}
+ .nm-class [style*="repeat(4, minmax(0, 1fr)); gap: 8px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ /* inner pages */
+ [style*="padding: 72px 32px 48px"]{padding:36px 20px 28px!important;gap:18px!important}
+ [style*="padding: 72px 32px;"],[style*="padding: 88px 32px;"],[style*="padding: 72px 32px\""]{padding:44px 20px!important}
+ [style*="padding: 72px 32px 104px"],[style*="padding: 56px 32px 104px"],[style*="padding: 56px 32px 88px"]{padding:36px 20px 56px!important}
+ [style*="padding: 0 32px 88px"]{padding:0 20px 48px!important}
+ [style*="minmax(360px, 1fr)"],[style*="minmax(340px, 1fr)"],[style*="minmax(320px, 1fr)"],[style*="minmax(300px, 1fr)"]{grid-template-columns:minmax(0,1fr)!important}
+ [style*="gap: 48px"],[style*="gap: 56px"]{gap:28px!important}
+ main [style*="padding: 48px;"],main [style*="padding: 36px;"],main [style*="padding: 32px;"]{padding:22px 20px!important}
+ main [style*="padding: 48px\""],main [style*="padding: 36px\""],main [style*="padding: 32px\""]{padding:22px 20px!important}
+ main [style*="padding: 18px 28px"]{padding:16px 18px!important}
+ main [style*="padding: 0 0 28px 72px"]{padding:0 0 20px 18px!important}
+ main [style*="grid-template-columns: 24px 120px"]{grid-template-columns:16px 84px minmax(0,1fr)!important}
+ main [style*="min-height: 420px"]{min-height:0!important}
+ main [style*="aspect-ratio: 1 / 1"][style*="padding"]:not([style*="padding: 20px"]){aspect-ratio:auto!important;min-height:200px}
+ main h1:not([style*="Black Han"]){font-size:clamp(30px,8.6vw,38px)!important}
+ main h2{font-size:clamp(24px,6.6vw,30px)!important}
+ main p[style*="font-size: 18px"]{font-size:16px!important}
+ main [role="tablist"]{align-self:stretch!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+ main [role="tablist"]>button{padding-left:6px!important;padding-right:6px!important;font-size:14px!important;text-align:center;justify-content:center}
+ main strong.num[style*="font-size: 44px"]{white-space:nowrap;font-size:38px!important}
+ footer>div{padding:32px 20px!important;gap:24px!important}
+}
+@media (min-width: 601px) and (max-width: 900px){
+ .nm-bento{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nm-hero,.nm-cta,.nm-about{grid-column:1 / -1!important}
+ .nm-bento>.nm-notice,.nm-bento>.nm-cur,.nm-bento>.nm-class,.nm-bento>.nm-high{grid-column:auto!important}
+ .nm-cta>span:last-child{width:auto;display:flex!important}
+ .nm-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .nm-about>span:last-child{order:0;height:auto;min-height:280px}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -32,14 +125,14 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 
 
 
-<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #111418">
+<header class="nm-top" style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #111418">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #111418; font-weight: 800; font-size: 19px; letter-spacing: -0.03em"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 6px; border: 3px solid #111418; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 2px; background: #0B7A55"></span></span>네모과학</a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
+<nav class="nm-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
 <a href="index.html" style="padding: 10px 12px; color: #5D646E">홈</a><a href="curriculum.html" style="padding: 10px 12px; color: #5D646E">커리큘럼</a><a href="class.html" style="padding: 10px 12px; color: #5D646E">수업 방식</a><a href="high.html" style="padding: 10px 12px; color: #FFFFFF; font-weight: 700; background: #111418" aria-current="page">고등부 · 입시</a><a href="about.html" style="padding: 10px 12px; color: #5D646E">원장 소개</a><a href="notice.html" style="padding: 10px 12px; color: #5D646E">공지</a>
 <a href="apply.html" style="margin-left: 10px; background: #0B7A55; color: #FFFFFF; font-weight: 700; padding: 12px 20px; border-radius: 10px">상담 신청</a>
 </nav>
-</div>
+<details class="nm-m "><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="nm-panel shd" aria-label="모바일 메뉴"><div class="nm-panel-in"><a href="index.html"><span aria-hidden="true"></span>홈</a><a href="curriculum.html"><span aria-hidden="true"></span>커리큘럼</a><a href="class.html"><span aria-hidden="true"></span>수업 방식</a><a href="high.html" aria-current="page"><span aria-hidden="true"></span>고등부 · 입시</a><a href="about.html"><span aria-hidden="true"></span>원장 소개</a><a href="notice.html"><span aria-hidden="true"></span>공지</a><a class="nm-panel-cta" href="apply.html">상담 신청 →</a><a class="nm-panel-tel num" href="tel:01095777469">전화 010-9577-7469</a></div></nav></details></div>
 </header>
 
 <main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid #E3E6EA">

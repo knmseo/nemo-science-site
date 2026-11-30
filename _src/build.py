@@ -36,7 +36,7 @@ runtime = r"""
   }
   const str = (v) => (v == null ? '' : String(v));
   function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
-  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onkeyup: 'keyup', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
 
   /* ---- build a virtual copy of the page from the template ---- */
   function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
@@ -107,51 +107,13 @@ runtime = r"""
     for (let i = nc.length; i < oc.length; i++) oc[i].remove();
   }
 
-
-  /* ---- demo login (shared across pages via localStorage) ---- */
-  const AUTH = (function(){
-    const KEY = 'jomath_demo_user';
-    let user = null; try { user = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    const st = { modal: false, id: '', pw: '', err: '', loading: false, reason: '' };
-    const save = (u) => { user = u; try { u ? localStorage.setItem(KEY, JSON.stringify(u)) : localStorage.removeItem(KEY); } catch (e) {} };
-    const set = (p) => { Object.assign(st, p); schedule(); };
-    const api = {
-      user: () => user,
-      open: (reason) => set({ modal: true, err: '', reason: reason || '', id: '', pw: '' }),
-      vals: () => ({
-        in: !!user, out: !user, name: user ? user.name : '', cls: user ? user.cls : '',
-        modal: st.modal, id: st.id, pw: st.pw, err: st.err, hasErr: !!st.err, loading: st.loading, reason: st.reason, hasReason: !!st.reason,
-        btnLabel: st.loading ? '로그인 중…' : '로그인',
-        open: () => api.open(''),
-        close: () => set({ modal: false }),
-        stop: (e) => e.stopPropagation(),
-        logout: () => { save(null); schedule(); },
-        onId: (e) => set({ id: e.target.value, err: '' }),
-        onPw: (e) => set({ pw: e.target.value, err: '' }),
-        onKey: (e) => { if (e.key === 'Enter') api.vals().submit(); },
-        submit: () => {
-          if (st.loading) return;
-          if (!st.id.trim() || !st.pw) { set({ err: '아이디와 비밀번호를 입력해 주세요.' }); return; }
-          set({ loading: true, err: '' });
-          setTimeout(() => {
-            if (st.id.trim() === 'student' && st.pw === '1234') { save({ name: '박지호', cls: '고2 A반' }); set({ loading: false, modal: false, id: '', pw: '' }); }
-            else set({ loading: false, err: '아이디 또는 비밀번호가 맞지 않아요. 체험용 계정은 student / 1234 입니다.' });
-          }, 700);
-        }
-      })
-    };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.modal) set({ modal: false }); });
-    return api;
-  })();
-  window.JoAuth = AUTH;
-
   let comp, root, tpl, queued = false, composing = false;
   document.addEventListener('compositionstart', () => { composing = true; });
   document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
   function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
   function render(){
     const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, Object.assign(Object.create(comp.renderVals()), { auth: AUTH.vals() }));
+    renderChildren(tpl.content, frag, comp.renderVals());
     if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
     else morphChildren(root, frag);
   }
