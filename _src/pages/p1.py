@@ -11,16 +11,16 @@ NAVB = '''<header style="width: 100%; background: #FFFFFF; border-bottom: 1px so
 NAVJS = '''class Component extends DCLogic {
   renderVals() {
     const a = this.props.active ?? 'home';
-    const L = [['home','홈','NmHome.dc.html'],['curriculum','커리큘럼','NmCurriculum.dc.html'],['class','수업 방식','NmClass.dc.html'],['high','고등부 · 입시','NmHigh.dc.html'],['about','원장 소개','NmAbout.dc.html'],['notice','공지','NmNotice.dc.html']];
+    const L = [['home','홈','NmHome.dc.html'],['curriculum','커리큘럼','NmCurriculum.dc.html'],['class','수업 방식','NmClass.dc.html'],['high','고등부 · 입시','NmHigh.dc.html'],['about','원장 소개','NmAbout.dc.html'],['notice','공지','NmNotice.dc.html'],['letter','네모 레터','NmLetter.dc.html']];
     return { links: L.map(([k, label, href]) => ({ label, href, style: 'padding: 10px 12px; ' + (k === a ? 'color: #FFFFFF; font-weight: 700; background: #111418' : 'color: #5D646E') })) };
   }
 }'''
-build('NmNav','네모과학 — 내비게이션',1440,72,NAVB,NAVJS,{'active':{'editor':'enum','options':['home','curriculum','class','high','about','notice','apply'],'default':'home'}})
+build('NmNav','네모과학 — 내비게이션',1440,72,NAVB,NAVJS,{'active':{'editor':'enum','options':['home','curriculum','class','high','about','notice','letter','apply'],'default':'home'}})
 FOOTB = '''<footer style="width: 100%; background: #111418; color: #9AA1AB; font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 700">상담 문의</span><span class="num">010-9577-7469</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="NmCurriculum.dc.html" style="color: #C7CCD3">커리큘럼</a><a href="NmClass.dc.html" style="color: #C7CCD3">수업 방식</a><a href="NmHigh.dc.html" style="color: #C7CCD3">고등부 · 입시</a><a href="NmApply.dc.html" style="color: #C7CCD3">상담 신청</a><a href="NmHome.dc.html" style="color: #C7CCD3">개인정보처리방침</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="NmCurriculum.dc.html" style="color: #C7CCD3">커리큘럼</a><a href="NmClass.dc.html" style="color: #C7CCD3">수업 방식</a><a href="NmHigh.dc.html" style="color: #C7CCD3">고등부 · 입시</a><a href="NmLetter.dc.html" style="color: #C7CCD3">네모 레터</a><a href="NmApply.dc.html" style="color: #C7CCD3">상담 신청</a><a href="NmHome.dc.html" style="color: #C7CCD3">개인정보처리방침</a></div>
 </div>
 </footer>'''
 build('NmFooter','네모과학 — 푸터',1440,200,FOOTB,EMPTY_JS)
@@ -33,15 +33,15 @@ HOME = '''
 <div class="shd"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">
 <div style="display: flex; align-items: stretch; border-bottom: 1px solid #E3E6EA; height: 44px">
 <a href="NmHome.dc.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border: 3px solid #111418; box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; background: #0B7A55"></span></span></a>
-<span style="flex: 1; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em">주광호샘의 네모과학</span>
+<span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">주광호샘의 네모과학</span>
 <a href="tel:01095777469" aria-label="전화 상담 010-9577-7469" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="NmAbout.dc.html" aria-label="위치 · 대치역 청실종합상가" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><a href="NmApply.dc.html" aria-label="상담 신청" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
 </div>
-<nav aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); ">
+<nav aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); ">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" aria-expanded="{{ t.open }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </nav>
 </div></div>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<div class="shd" data-nm-menu style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<div class="shd" data-nm-menu style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
 <div style="{{ menuCol }}">
 <sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><a href="{{ m.href }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>{{ m.label }}</a></sc-for>
 </div>
@@ -128,6 +128,7 @@ HOMEJS = '''class Component extends DCLogic {
       ['high', '고등부 · 입시', 'NmHigh.dc.html', [['내신반', 'NmHigh.dc.html'], ['팀별 수업', 'NmHigh.dc.html'], ['영재원 · 영재고 대비', 'NmHigh.dc.html'], ['수능 집중 컨설팅', 'NmHigh.dc.html'], ['입시 컨설팅', 'NmHigh.dc.html']]],
       ['about', '원장 소개', 'NmAbout.dc.html', [['주광호 원장', 'NmAbout.dc.html'], ['걸어온 길', 'NmAbout.dc.html'], ['서당 같은 학원', 'NmAbout.dc.html']]],
       ['notice', '공지', 'NmNotice.dc.html', [['전체 공지', 'NmNotice.dc.html']]],
+      ['letter', '네모 레터', 'NmLetter.dc.html', [['최신 글', 'NmLetter.dc.html'], ['뉴스레터 구독', 'NmLetter.dc.html#subscribe']]],
       ['apply', '상담 신청', 'NmApply.dc.html', [['상담 신청서', 'NmApply.dc.html'], ['전화 010-9577-7469', 'tel:01095777469']]]
     ];
     const open = this.state.menu;

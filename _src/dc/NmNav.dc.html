@@ -17,6 +17,7 @@ p{text-wrap:pretty;margin:0}
 a{color:#0B7A55;text-decoration:none}a:hover{color:#08603F}
 input,select{font:inherit}
 input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
+nav[aria-label="주 메뉴"] button{outline:none!important}
 .num{font-variant-numeric:tabular-nums}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -40,11 +41,11 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["home", "curriculum", "class", "high", "about", "notice", "apply"], "default": "home"}, "$preview": {"width": 1440, "height": 72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["home", "curriculum", "class", "high", "about", "notice", "letter", "apply"], "default": "home"}, "$preview": {"width": 1440, "height": 72}}'>
 class Component extends DCLogic {
   renderVals() {
     const a = this.props.active ?? 'home';
-    const L = [['home','홈','NmHome.dc.html'],['curriculum','커리큘럼','NmCurriculum.dc.html'],['class','수업 방식','NmClass.dc.html'],['high','고등부 · 입시','NmHigh.dc.html'],['about','원장 소개','NmAbout.dc.html'],['notice','공지','NmNotice.dc.html']];
+    const L = [['home','홈','NmHome.dc.html'],['curriculum','커리큘럼','NmCurriculum.dc.html'],['class','수업 방식','NmClass.dc.html'],['high','고등부 · 입시','NmHigh.dc.html'],['about','원장 소개','NmAbout.dc.html'],['notice','공지','NmNotice.dc.html'],['letter','네모 레터','NmLetter.dc.html']];
     return { links: L.map(([k, label, href]) => ({ label, href, style: 'padding: 10px 12px; ' + (k === a ? 'color: #FFFFFF; font-weight: 700; background: #111418' : 'color: #5D646E') })) };
   }
 }

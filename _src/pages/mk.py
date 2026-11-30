@@ -19,6 +19,7 @@ p{{text-wrap:pretty;margin:0}}
 a{{color:#0B7A55;text-decoration:none}}a:hover{{color:#08603F}}
 input,select{{font:inherit}}
 input:focus,select:focus,button:focus-visible{{outline:2px solid #0B7A55;outline-offset:2px}}
+nav[aria-label="주 메뉴"] button{{outline:none!important}}
 .num{{font-variant-numeric:tabular-nums}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
 @keyframes rise{{from{{opacity:0;transform:translateY(18px)}}to{{opacity:1;transform:none}}}}

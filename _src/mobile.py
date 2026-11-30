@@ -2,7 +2,7 @@
 # Adapted from reference/jomath_mobile.py: <details> hamburger + media rules at <=900px.
 
 LINKS = [('home', '홈', 'NmHome.dc.html'), ('curriculum', '커리큘럼', 'NmCurriculum.dc.html'), ('class', '수업 방식', 'NmClass.dc.html'),
-         ('high', '고등부 · 입시', 'NmHigh.dc.html'), ('about', '원장 소개', 'NmAbout.dc.html'), ('notice', '공지', 'NmNotice.dc.html')]
+         ('high', '고등부 · 입시', 'NmHigh.dc.html'), ('about', '원장 소개', 'NmAbout.dc.html'), ('notice', '공지', 'NmNotice.dc.html'), ('letter', '네모 레터', 'NmLetter.dc.html')]
 
 BURGER_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" '
               'stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
@@ -79,6 +79,7 @@ CSS = '''<style>
  .nm-navcard>div:first-child{border-bottom:0!important}
  .nm-navcard>div:first-child>a:first-child{border-radius:17px 0 0 17px}
  .nm-navcard>div:first-child>a[aria-label="상담 신청"]{display:none!important}
+ .nm-navcard>div:first-child>span{font-size:15px!important;padding:0 12px!important}
  .nm-tabs,.nm-homenav [style*="top: calc(100% + 8px)"]{display:none!important}
  /* home bento -> single column */
  .nm-bento{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:12px!important}
@@ -132,6 +133,13 @@ CSS = '''<style>
  main [role="tablist"]{align-self:stretch!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
  main [role="tablist"]>button{padding-left:6px!important;padding-right:6px!important;font-size:14px!important;text-align:center;justify-content:center}
  main strong.num[style*="font-size: 44px"]{white-space:nowrap;font-size:38px!important}
+ [style*="padding: 40px 32px 0"]{padding:28px 20px 0!important}
+ [style*="padding: 20px 32px 56px"]{padding:16px 20px 40px!important}
+ [style*="padding: 0 32px 104px"]{padding:0 20px 56px!important}
+ [style*="padding: 40px 32px 72px"]{padding:24px 20px 48px!important}
+ main [style*="min-height: 280px"]{min-height:0!important;padding:22px 20px!important}
+ .nm-feat>span:first-child{min-height:190px!important;padding:22px 20px!important}
+ .nm-feat>span:last-child{padding:22px 20px!important}
  footer>div{padding:32px 20px!important;gap:24px!important}
 }
 @media (min-width: 601px) and (max-width: 900px){
