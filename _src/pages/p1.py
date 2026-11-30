@@ -41,7 +41,7 @@ HOME = '''
 </nav>
 </div></div>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<div class="shd" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<div class="shd" data-nm-menu style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
 <div style="{{ menuCol }}">
 <sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><a href="{{ m.href }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>{{ m.label }}</a></sc-for>
 </div>
@@ -113,8 +113,14 @@ HOME = '''
 ''' + FOOT
 HOMEJS = '''class Component extends DCLogic {
   constructor(p) { super(p); this.state = { menu: null, tick: 0 }; }
-  componentDidMount() { this._iv = setInterval(() => this.setState({ tick: this.state.tick + 1 }), 3800); }
-  componentWillUnmount() { clearInterval(this._iv); }
+  componentDidMount() {
+    this._iv = setInterval(() => this.setState({ tick: this.state.tick + 1 }), 3800);
+    this._out = (e) => { if (this.state.menu && !(e.target.closest && e.target.closest('nav[aria-label="주 메뉴"], [data-nm-menu]'))) this.setState({ menu: null }); };
+    this._esc = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: null }); };
+    document.addEventListener('pointerdown', this._out);
+    document.addEventListener('keydown', this._esc);
+  }
+  componentWillUnmount() { clearInterval(this._iv); document.removeEventListener('pointerdown', this._out); document.removeEventListener('keydown', this._esc); }
   renderVals() {
     const M = [
       ['curriculum', '커리큘럼', 'NmCurriculum.dc.html', [['중등과학', 'NmCurriculum.dc.html'], ['통합과학', 'NmCurriculum.dc.html'], ['수능 과탐Ⅰ', 'NmCurriculum.dc.html'], ['무학년제 안내', 'NmCurriculum.dc.html']]],
