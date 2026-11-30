@@ -31,62 +31,64 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 <template id="tpl">
 
 
-<section style="padding: 16px 12px 12px; box-sizing: border-box; background: repeating-linear-gradient(0deg, transparent 0 7px, #EEF0F2 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, #EEF0F2 7px 8px)">
+<section style="padding: 16px 12px 0; box-sizing: border-box; background: #F3F4F6">
 <div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
 <div style="position: relative; z-index: 3">
-<div class="shd"><div style="background: #FFFFFF; border: 1px solid #111418; border-radius: 16px; overflow: hidden">
-<div style="display: flex; align-items: stretch; border-bottom: 1px solid #111418; height: 44px">
-<a href="index.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid #111418; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; border: 3px solid #111418; box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; border-radius: 2px; background: #0B7A55"></span></span></a>
+<div class="shd"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid #E3E6EA; height: 44px">
+<a href="index.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; border: 3px solid #111418; box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; border-radius: 2px; background: #0B7A55"></span></span></a>
 <span style="flex: 1; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em">주광호샘의 네모과학</span>
-<a href="tel:01095777469" aria-label="전화 상담 010-9577-7469" style="width: 44px; height: 44px; border-left: 1px solid #111418; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html" aria-label="위치 · 대치역 청실종합상가" style="width: 44px; height: 44px; border-left: 1px solid #111418; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><a href="apply.html" aria-label="상담 신청" style="width: 44px; height: 44px; border-left: 1px solid #111418; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
+<a href="tel:01095777469" aria-label="전화 상담 010-9577-7469" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html" aria-label="위치 · 대치역 청실종합상가" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><a href="apply.html" aria-label="상담 신청" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
 </div>
 <nav aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); ">
 <template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" aria-expanded="{{ t.open }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></template>
 </nav>
 </div></div>
 <template data-sc="if" value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<div class="shd" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #111418; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<div class="shd" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5; animation: drop .25s cubic-bezier(.2,.7,.2,1) both"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
 <div style="{{ menuCol }}">
 <template data-sc="for" list="{{ menu }}" as="m" hint-placeholder-count="4"><a href="{{ m.href }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 2px; background: #111418"></span>{{ m.label }}</a></template>
 </div>
 </div></div>
 </template>
 </div>
-<div class="shd"><div style="background: #FFFFFF; border: 1px solid #111418; border-radius: 22px; overflow: hidden; position: relative">
-<a href="notice.html" aria-label="공지사항" style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; height: 44px; border-bottom: 1px solid #111418; background: #0B7A55; color: #FFFFFF">
-<span style="height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #111418; font-size: 13px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #3FD39A"></span>공지</span>
-<span style="height: 44px; overflow: hidden; padding: 0 16px"><span style="{{ tickerStyle }}"><template data-sc="for" list="{{ notices }}" as="n" hint-placeholder-count="3"><span style="height: 44px; display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span class="num" style="opacity: 0.75; font-size: 13px">{{ n.date }}</span>{{ n.title }}</span></template></span></span>
-<span class="num" style="padding: 0 16px; font-size: 13px; opacity: 0.85">{{ tickerCount }} →</span>
-</a>
-<div style="position: relative; height: clamp(460px, 52vw, 680px); overflow: hidden; background: #2A2E2C">
-<img src="images/jkh.png" alt="칠판 앞에서 수업하는 주광호 원장" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,12,14,0.72) 0%, rgba(10,12,14,0.15) 55%, rgba(10,12,14,0) 100%)"></div>
-<h1 style="position: absolute; left: 32px; bottom: 20px; margin: 0; color: #FFFFFF; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: clamp(64px, 10vw, 152px); line-height: 0.92; letter-spacing: -0.01em; font-synthesis: none">네모 반듯한<br>과학 공부</h1>
-</div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 36px; padding: 0 0 0 14px; border-top: 1px solid #111418; font-size: 12px; font-weight: 600; letter-spacing: 0.02em">
-<span>중등과학 → 통합과학 → 수능 과탐Ⅰ · 대치동 2010~</span>
-<a href="apply.html" style="height: 100%; display: flex; align-items: center; padding: 0 14px; background: #E3F2EC; color: #0B7A55; border-left: 1px solid #111418">초등 고학년 – 고1 신규 상담 →</a>
-</div>
-</div></div>
 </div>
 </section>
 
 
-<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px 104px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="text-align: center; font-size: clamp(28px, 3.2vw, 38px); font-weight: 800">네모과학, 한눈에</h2>
+<section style="background: #F3F4F6; padding: 14px 12px 104px; box-sizing: border-box"><div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <div class="stagger" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 236px; gap: 12px">
 
-<a class="shd" href="notice.html" style="grid-column: 1; grid-row: 1; background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<div class="shd" style="grid-column: 1 / span 4; grid-row: 1 / span 3; border-radius: 18px">
+<div style="position: relative; height: 100%; border-radius: 18px; overflow: hidden; background: #2A2E2C; color: #FFFFFF">
+<img src="images/jkh.png" alt="칠판 앞에서 수업하는 주광호 원장" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,12,14,0.75) 0%, rgba(10,12,14,0.1) 55%, rgba(10,12,14,0.35) 100%)"></div>
+<a href="notice.html" aria-label="공지사항" style="position: absolute; top: 20px; left: 20px; right: 20px; max-width: 640px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; height: 44px; border-radius: 12px; overflow: hidden; background: rgba(11,122,85,0.92); color: #FFFFFF">
+<span style="height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #111418; font-size: 13px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; border-radius: 2px; background: #3FD39A"></span>공지</span>
+<span style="height: 44px; overflow: hidden; padding: 0 14px"><span style="{{ tickerStyle }}"><template data-sc="for" list="{{ notices }}" as="n" hint-placeholder-count="3"><span style="height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.title }}</span></template></span></span>
+<span class="num" style="padding: 0 14px; font-size: 12px; opacity: 0.85">{{ tickerCount }} →</span>
+</a>
+<div style="position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 600; color: #D7DCD9">중등과학 → 통합과학 → 수능 과탐Ⅰ · 대치동 2010~</span>
+<h1 style="margin: 0; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: clamp(60px, 8.6vw, 132px); line-height: 0.92; letter-spacing: -0.01em; font-synthesis: none">네모 반듯한<br>과학 공부</h1>
+</div>
+<a href="apply.html" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #111418; font-weight: 800; font-size: 16px; padding: 16px 22px; border-radius: 12px">초등 고학년 – 고1 상담 신청 →</a>
+</div>
+</div>
+</div>
+
+<a class="shd" href="notice.html" style="grid-column: 1; grid-row: 4; background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 18px; font-weight: 800">공지사항</strong><span style="font-size: 13px; font-weight: 700; color: #0B7A55">전체 →</span></span>
 <span style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.45; color: #3B4047"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 2px; background: #0B7A55; flex-shrink: 0; transform: translateY(-2px)"></span>[신규 원생 상담 일정]</span><span style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.45; color: #3B4047"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 2px; background: #0B7A55; flex-shrink: 0; transform: translateY(-2px)"></span>[방학 특강 안내]</span><span style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.45; color: #3B4047"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 2px; background: #0B7A55; flex-shrink: 0; transform: translateY(-2px)"></span>[고등부 내신 대비 일정]</span></span>
 </a>
 
-<a class="shd" href="class.html" style="grid-column: 2; grid-row: 1; background: #FBE4D6; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<a class="shd" href="class.html" style="grid-column: 2; grid-row: 4; background: #FBE4D6; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #E0663A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4M7 9h6"/></svg></span>
 <span style="margin-top: auto; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 18px; font-weight: 800">수업 방식</strong><span style="font-size: 14px; line-height: 1.55; color: #4A3A33">칠판 수업 → 노트 필기 → 숙지 → 질의응답. 화면 대신 칠판으로 가르칩니다.</span></span>
 </a>
 
-<a class="shd" href="curriculum.html" style="grid-column: 3 / span 2; grid-row: 1 / span 2; background: linear-gradient(160deg, #13915F 0%, #0B7A55 60%, #08603F 100%); color: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418; color: #FFFFFF">
+<a class="shd" href="curriculum.html" style="grid-column: 3 / span 2; grid-row: 4 / span 2; background: linear-gradient(160deg, #13915F 0%, #0B7A55 60%, #08603F 100%); color: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418; color: #FFFFFF">
 <span style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #FFFFFF; color: #0B7A55; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="4" y="12" width="5" height="8"/><rect x="10" y="8" width="5" height="12"/><rect x="16" y="4" width="5" height="16"/></svg></span><span style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 22px; font-weight: 800">커리큘럼</strong><span style="font-size: 15px; line-height: 1.6; color: #D6F0E4; max-width: 420px">학년이 아니라 단계로. 중등과학에서 통합과학, 수능 과탐Ⅰ까지 수능 과학을 초·중등 시기에 마무리합니다.</span></span></span>
 <span style="display: flex; gap: 40px"><span><strong class="num" style="display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.04em">3단계</strong><span style="font-size: 13px; color: #BFE6D4">중등 → 통합 → 과탐Ⅰ</span></span><span><strong style="display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.04em">무학년제</strong><span style="font-size: 13px; color: #BFE6D4">지금 단계부터 시작</span></span></span>
 <span style="margin-top: auto; background: rgba(255,255,255,0.12); border-radius: 14px; padding: 18px 20px 0; display: flex; align-items: flex-end; gap: 12px; height: 170px; box-sizing: border-box">
@@ -96,29 +98,30 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-
 </span>
 </a>
 
-<a class="shd" href="about.html" style="grid-column: 1; grid-row: 2 / span 2; background: #F5DCE8; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<a class="shd" href="about.html" style="grid-column: 1; grid-row: 5 / span 2; background: #F5DCE8; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 22px; font-weight: 800">원장 주광호</strong><span style="font-size: 14px; line-height: 1.55; color: #4D3442">통합과학 1세대 강사. 아이의 마음까지 보듬는 서당 같은 학원을 만듭니다.</span></span>
 <span style="display: flex; gap: 24px"><span><strong class="num" style="display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.04em">30년+</strong><span style="font-size: 12px; color: #7A5468">과학 강의</span></span><span><strong class="num" style="display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.04em">2010</strong><span style="font-size: 12px; color: #7A5468">대치동 개원</span></span></span>
 <span style="margin-top: auto; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: #E6C3D4"><img src="images/jkh.png" alt="주광호 원장" style="width: 100%; height: 100%; object-fit: cover; object-position: 66% 30%; display: block"></span>
 </a>
 
-<a class="shd" href="class.html" style="grid-column: 2; grid-row: 2; background: #E6E8EB; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<a class="shd" href="class.html" style="grid-column: 2; grid-row: 5; background: #E6E8EB; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span style="display: flex; justify-content: space-between; align-items: flex-start"><strong style="font-size: 18px; font-weight: 800">수업 정원</strong><strong class="num" style="font-size: 40px; font-weight: 800; letter-spacing: -0.05em; line-height: 1">8명</strong></span>
 <span style="margin-top: auto; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px"><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span><span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #111418; border-radius: 4px"></span></span>
 <span style="font-size: 13px; color: #4A5058">일반반 최대 8명 · 고등부 입시반 최대 3명</span>
 </a>
 
-<a class="shd" href="high.html" style="grid-column: 2 / span 2; grid-row: 3; background: #DDF3EA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<a class="shd" href="high.html" style="grid-column: 2 / span 2; grid-row: 6; background: #DDF3EA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #0B7A55; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><strong style="font-size: 18px; font-weight: 800">고등부 · 입시</strong></span>
 <span style="font-size: 14px; line-height: 1.6; color: #2E4A3E">고1까지 신규 등록. 고2·고3은 선별된 재원생을 대상으로 수능 집중 컨설팅과 수시·정시 입시 컨설팅을 함께 진행합니다.</span>
 <span style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">내신반</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">팀별 수업</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">영재원 · 영재고 대비</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">수능 집중 컨설팅</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">입시 컨설팅</span></span>
 </a>
 
-<a class="shd" href="apply.html" style="grid-column: 4; grid-row: 3; background: #E4E2F7; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
+<a class="shd" href="apply.html" style="grid-column: 4; grid-row: 6; background: #E4E2F7; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: #111418">
 <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #4B44B8; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
 <span style="margin-top: auto; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 18px; font-weight: 800">상담 신청</strong><span style="font-size: 14px; line-height: 1.55; color: #3A3760">초등 고학년부터 고1까지. 원장이 직접 연락드립니다.</span><span class="num" style="font-size: 14px; font-weight: 700; color: #4B44B8">010-9577-7469 →</span></span>
 </a>
 
+</div>
 </div>
 </section>
 
@@ -258,13 +261,13 @@ class Component extends DCLogic {
     const open = this.state.menu;
     const oi = M.findIndex((m) => m[0] === open);
     const tabs = M.map(([k, label], i) => ({ label, open: open === k ? 'true' : 'false', pick: () => this.setState({ menu: this.state.menu === k ? null : k }),
-      style: 'min-height: 44px; border: 0; ' + (i ? 'border-left: 1px solid #111418; ' : '') + 'font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; ' + (open === k ? 'background: #111418; color: #FFFFFF' : 'background: #FFFFFF; color: #111418') }));
+      style: 'min-height: 44px; border: 0; ' + (i ? 'border-left: 1px solid #E3E6EA; ' : '') + 'font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; ' + (open === k ? 'background: #111418; color: #FFFFFF' : 'background: #FFFFFF; color: #111418') }));
     const NT = [['', '[신규 원생 상담 일정 — 학원 확인 후 작성]'], ['', '[방학 특강 안내 — 학원 확인 후 작성]'], ['', '[고등부 내신 대비 일정 — 학원 확인 후 작성]']];
     const ti = this.state.tick % NT.length;
     const ticker = {
       tabs, menuOpen: oi >= 0,
       menu: oi >= 0 ? M[oi][3].map(([label, href]) => ({ label, href })) : [],
-      menuCol: 'grid-column: ' + (oi + 1) + ' / span 1; padding: 14px 16px 18px; border-left: ' + (oi > 0 ? '1px solid #111418' : '0') + '; border-right: 1px solid #111418',
+      menuCol: 'grid-column: ' + (oi + 1) + ' / span 1; padding: 14px 16px 18px; border-left: ' + (oi > 0 ? '1px solid #E3E6EA' : '0') + '; border-right: 1px solid #E3E6EA',
       notices: NT.map(([date, title]) => ({ date, title })),
       tickerStyle: 'display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform: translateY(-' + (ti * 44) + 'px)',
       tickerCount: (ti + 1) + ' / ' + NT.length
