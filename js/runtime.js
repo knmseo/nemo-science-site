@@ -1,22 +1,4 @@
-"""Convert a .dc.html artboard into a standalone, dependency-free index.html."""
-import re, sys, json
-
-src, out, title_override = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else None)
-s = open(src, encoding="utf-8").read()
-
-lang = re.search(r'<html lang="([^"]+)"', s).group(1)
-title = title_override or re.search(r"<title>(.*?)</title>", s, re.S).group(1)
-xdc = re.search(r"<x-dc>(.*)</x-dc>", s, re.S).group(1)
-helmet = re.search(r"<helmet>(.*?)</helmet>", xdc, re.S).group(1)
-body = xdc.replace(re.search(r"<helmet>.*?</helmet>", xdc, re.S).group(0), "")
-script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
-
-# Control-flow tags become <template> so the HTML parser keeps them inside tables.
-body = re.sub(r"<sc-for\b", '<template data-sc="for"', body)
-body = re.sub(r"<sc-if\b", '<template data-sc="if"', body)
-body = body.replace("</sc-for>", "</template>").replace("</sc-if>", "</template>")
-
-runtime = r"""
+// 템플릿 엔진: 모든 페이지 공통. 고칠 일이 없는 파일입니다.
 (function(){
   class DCLogic {
     constructor(props){ this.props = props || {}; this.state = {}; }
@@ -113,7 +95,7 @@ runtime = r"""
   function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
   function render(){
     const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, comp.renderVals());
+    renderChildren(tpl.content, frag, Object.assign(Object.create(comp.renderVals()), { site: window.SITE || {} }));
     if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
     else morphChildren(root, frag);
   }
@@ -124,26 +106,3 @@ runtime = r"""
     if (comp.componentDidMount) comp.componentDidMount();
   });
 })();
-"""
-
-html = f"""<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-{helmet.strip()}
-</head>
-<body>
-<div id="app"></div>
-<template id="tpl">{body}</template>
-<script>{runtime}</script>
-<script>
-{script.strip()}
-window.Component = Component;
-</script>
-</body>
-</html>
-"""
-open(out, "w", encoding="utf-8").write(html)
-print("wrote", out, len(html))

@@ -6,165 +6,47 @@
 <title>공지 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#FFFFFF;color:#111418;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-0.035em}
-p{text-wrap:pretty;margin:0}
-a{color:#0B7A55;text-decoration:none}a:hover{color:#08603F}
-input,select{font:inherit}
-input:focus,select:focus,button:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
-nav[aria-label="주 메뉴"] button{outline:none!important}
-.num{font-variant-numeric:tabular-nums}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
-.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
-.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards}
-.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(n+5){animation-delay:.2s}
-.shd{position:relative}.shd::before{content:"";position:absolute;inset:-60px;border:0 solid transparent;border-image:url(images/shadow.png) 100 fill / 100px stretch;z-index:-1;pointer-events:none}section,footer,header,main{isolation:isolate}html,body{overflow-x:clip}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
-<style>
-.nm-m{display:none;position:relative}
-.nm-m summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111418}
-.nm-m summary::-webkit-details-marker{display:none}
-.nm-m:not(.nm-m-home) summary{width:42px;height:42px;border-radius:10px;border:1px solid #111418;box-sizing:border-box}
-.nm-m[open]:not(.nm-m-home) summary{background:#111418;color:#FFFFFF}
-.nm-m-home summary{width:44px;height:44px;border-left:1px solid #E3E6EA;box-sizing:border-box}
-.nm-m-home[open] summary{background:#111418;color:#FFFFFF}
-.nm-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(300px,calc(100vw - 24px));animation:drop .22s cubic-bezier(.2,.7,.2,1) backwards}
-.nm-panel-in{box-sizing:border-box;background:#FFFFFF;border:1px solid #E3E6EA;border-radius:16px;padding:8px;display:flex;flex-direction:column}
-.nm-m-home .nm-panel{right:-1px}
-.nm-panel a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;font-size:16px;font-weight:600;color:#111418}
-.nm-panel a>span{width:6px;height:6px;border-radius:2px;background:#C9CED5;flex-shrink:0}
-.nm-panel a[aria-current]{background:#F3F4F6;font-weight:800}
-.nm-panel a[aria-current]>span{background:#0B7A55}
-.nm-panel .nm-panel-cta{margin-top:6px;justify-content:center;background:#0B7A55;color:#FFFFFF;font-weight:800;padding:15px}
-.nm-panel .nm-panel-tel{justify-content:center;font-size:14px;color:#5D646E;padding:11px}
-@media (max-width: 900px){
- /* inner-page header: slim + sticky, links into hamburger */
- .nm-top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.96)!important;-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
- .nm-top>div{padding:10px 16px!important;flex-wrap:nowrap!important}
- .nm-links{display:none!important}
- .nm-m{display:block}
- /* home nav card */
- .nm-homenav{position:sticky!important;top:0;z-index:40!important;padding:8px 12px 0!important}
- .nm-navcard{overflow:visible!important}
- .nm-navcard>div:first-child{border-bottom:0!important}
- .nm-navcard>div:first-child>a:first-child{border-radius:17px 0 0 17px}
- .nm-navcard>div:first-child>a[aria-label="상담 신청"]{display:none!important}
- .nm-navcard>div:first-child>span{font-size:15px!important;padding:0 12px!important}
- .nm-tabs,.nm-homenav [style*="top: calc(100% + 8px)"]{display:none!important}
- /* home bento -> single column */
- .nm-bento{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:12px!important}
- .nm-bento>*{grid-column:1 / -1!important;grid-row:auto!important}
- [style*="padding: 14px 12px 104px"]{padding:12px 12px 56px!important}
- .nm-hero{height:min(560px,calc(100svh - 80px))}
- .nm-hero a[aria-label="공지사항"]{top:12px!important;left:12px!important;right:12px!important}
- .nm-hero [style*="left: 32px; right: 32px; bottom: 28px"]{left:20px!important;right:20px!important;bottom:20px!important;gap:18px!important}
- .nm-hero h1{font-size:clamp(48px,15vw,68px)!important}
- .nm-hero [style*="left: 32px"] > a{width:100%;justify-content:center;box-sizing:border-box}
- .nm-cta{padding:24px 20px!important;gap:20px!important}
- .nm-cta strong{font-size:24px!important}
- .nm-cta>span:last-child{width:100%;display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important}
- .nm-cta>span:last-child>span{justify-content:center;padding:16px!important;font-size:16px!important}
- .nm-notice,.nm-cur,.nm-class,.nm-high{padding:22px 20px!important}
- .nm-notice strong{font-size:22px!important}
- .nm-notice [style*="grid-template-columns: 64px"]{grid-template-columns:auto minmax(0,1fr)!important;gap:12px!important;padding:15px 0!important}
- .nm-notice [style*="grid-template-columns: 64px"]>span:nth-child(3){display:none}
- .nm-notice [style*="grid-template-columns: 64px"]>span:nth-child(2){font-size:16px!important}
- .nm-cur strong[style*="font-size: 24px"]{font-size:22px!important}
- .nm-cur [style*="min-height: 210px"]{flex-direction:column!important;min-height:0!important;gap:6px!important}
- .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden]){padding:14px 16px!important;gap:4px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px!important;align-items:baseline}
- .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(1){grid-column:1 / -1}
- .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>strong{font-size:20px!important}
- .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(3){grid-column:1 / -1;grid-row:3}
- .nm-cur [style*="min-height: 210px"]>span:not([aria-hidden])>:nth-child(4){margin:0!important;grid-row:2;grid-column:2;text-align:right}
- .nm-cur [style*="min-height: 210px"]>span[aria-hidden]{transform:rotate(90deg);height:20px}
- .nm-cur>span:last-child{flex-wrap:wrap;gap:8px}
- .nm-about{grid-template-columns:minmax(0,1fr)!important}
- .nm-about>span:last-child{order:-1;height:260px}
- .nm-about>span:first-child{padding:22px 20px!important}
- .nm-about>span:first-child>span:last-child{margin-top:8px!important}
- .nm-class [style*="repeat(4, minmax(0, 1fr)); gap: 8px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- /* inner pages */
- [style*="padding: 72px 32px 48px"]{padding:36px 20px 28px!important;gap:18px!important}
- [style*="padding: 72px 32px;"],[style*="padding: 88px 32px;"],[style*="padding: 72px 32px\""]{padding:44px 20px!important}
- [style*="padding: 72px 32px 104px"],[style*="padding: 56px 32px 104px"],[style*="padding: 56px 32px 88px"]{padding:36px 20px 56px!important}
- [style*="padding: 0 32px 88px"]{padding:0 20px 48px!important}
- [style*="minmax(360px, 1fr)"],[style*="minmax(340px, 1fr)"],[style*="minmax(320px, 1fr)"],[style*="minmax(300px, 1fr)"]{grid-template-columns:minmax(0,1fr)!important}
- [style*="gap: 48px"],[style*="gap: 56px"]{gap:28px!important}
- main [style*="padding: 48px;"],main [style*="padding: 36px;"],main [style*="padding: 32px;"]{padding:22px 20px!important}
- main [style*="padding: 48px\""],main [style*="padding: 36px\""],main [style*="padding: 32px\""]{padding:22px 20px!important}
- main [style*="padding: 18px 28px"]{padding:16px 18px!important}
- main [style*="padding: 0 0 28px 72px"]{padding:0 0 20px 18px!important}
- main [style*="grid-template-columns: 24px 120px"]{grid-template-columns:16px 84px minmax(0,1fr)!important}
- main [style*="min-height: 420px"]{min-height:0!important}
- main [style*="aspect-ratio: 1 / 1"][style*="padding"]:not([style*="padding: 20px"]){aspect-ratio:auto!important;min-height:200px}
- main h1:not([style*="Black Han"]){font-size:clamp(30px,8.6vw,38px)!important}
- main h2{font-size:clamp(24px,6.6vw,30px)!important}
- main p[style*="font-size: 18px"]{font-size:16px!important}
- main [role="tablist"]{align-self:stretch!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
- main [role="tablist"]>button{padding-left:6px!important;padding-right:6px!important;font-size:14px!important;text-align:center;justify-content:center}
- main strong.num[style*="font-size: 44px"]{white-space:nowrap;font-size:38px!important}
- [style*="padding: 40px 32px 0"]{padding:28px 20px 0!important}
- [style*="padding: 20px 32px 56px"]{padding:16px 20px 40px!important}
- [style*="padding: 0 32px 104px"]{padding:0 20px 56px!important}
- [style*="padding: 40px 32px 72px"]{padding:24px 20px 48px!important}
- main [style*="min-height: 280px"]{min-height:0!important;padding:22px 20px!important}
- .nm-feat>span:first-child{min-height:190px!important;padding:22px 20px!important}
- .nm-feat>span:last-child{padding:22px 20px!important}
- footer>div{padding:32px 20px!important;gap:24px!important}
-}
-@media (min-width: 601px) and (max-width: 900px){
- .nm-bento{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .nm-hero,.nm-cta,.nm-about{grid-column:1 / -1!important}
- .nm-bento>.nm-notice,.nm-bento>.nm-cur,.nm-bento>.nm-class,.nm-bento>.nm-high{grid-column:auto!important}
- .nm-cta>span:last-child{width:auto;display:flex!important}
- .nm-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
- .nm-about>span:last-child{order:0;height:auto;min-height:280px}
-}
-</style>
-<style>[data-nm-drop]{display:none}html[data-nm-open="curriculum"] [data-nm-drop="curriculum"],html[data-nm-open="class"] [data-nm-drop="class"],html[data-nm-open="high"] [data-nm-drop="high"],html[data-nm-open="about"] [data-nm-drop="about"],html[data-nm-open="notice"] [data-nm-drop="notice"],html[data-nm-open="letter"] [data-nm-drop="letter"],html[data-nm-open="apply"] [data-nm-drop="apply"]{display:block;animation:drop .25s cubic-bezier(.2,.7,.2,1) backwards}html[data-nm-open="curriculum"] [data-nm-tab="curriculum"],html[data-nm-open="class"] [data-nm-tab="class"],html[data-nm-open="high"] [data-nm-tab="high"],html[data-nm-open="about"] [data-nm-tab="about"],html[data-nm-open="notice"] [data-nm-tab="notice"],html[data-nm-open="letter"] [data-nm-tab="letter"],html[data-nm-open="apply"] [data-nm-tab="apply"]{background:#111418!important;color:#FFFFFF!important}nav[aria-label="주 메뉴"] button{outline:none!important}</style>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script defer src="js/site.js?v=1"></script>
+<script defer src="js/runtime.js?v=1"></script>
+<script defer src="js/notice.js?v=1"></script>
+<script defer src="js/nav.js?v=1"></script>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<section class="nm-homenav" style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: #FFFFFF">
+<section class="nm-homenav" style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: var(--bg)">
 <div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
 <div style="position: relative; z-index: 3">
-<div class="shd"><div class="nm-navcard" style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 18px; overflow: hidden">
-<div style="display: flex; align-items: stretch; border-bottom: 1px solid #E3E6EA; height: 44px">
-<a href="index.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; border: 3px solid #111418; box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; border-radius: 2px; background: #0B7A55"></span></span></a>
-<span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">주광호샘의 네모과학</span>
-<a href="tel:01095777469" aria-label="전화 상담 010-9577-7469" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html" aria-label="위치 · 대치역 청실종합상가" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><a href="apply.html" aria-label="상담 신청" style="width: 44px; height: 44px; border-left: 1px solid #E3E6EA; display: flex; align-items: center; justify-content: center; color: #111418"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
-<details class="nm-m nm-m-home"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="nm-panel shd" aria-label="모바일 메뉴"><div class="nm-panel-in"><a href="index.html"><span aria-hidden="true"></span>홈</a><a href="curriculum.html"><span aria-hidden="true"></span>커리큘럼</a><a href="class.html"><span aria-hidden="true"></span>수업 방식</a><a href="high.html"><span aria-hidden="true"></span>고등부 · 입시</a><a href="about.html"><span aria-hidden="true"></span>원장 소개</a><a href="notice.html" aria-current="page"><span aria-hidden="true"></span>공지</a><a href="letter.html"><span aria-hidden="true"></span>네모 레터</a><a class="nm-panel-cta" href="apply.html">상담 신청 →</a><a class="nm-panel-tel num" href="tel:01095777469">전화 010-9577-7469</a></div></nav></details>
+<div class="shd"><div class="nm-navcard" style="background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden">
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid var(--line); height: 44px">
+<a href="index.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; border: 3px solid var(--ink); box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; border-radius: 2px; background: var(--acc)"></span></span></a>
+<span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">{{ site.name }}</span>
+<a href="tel:{{ site.tel }}" aria-label="전화 상담 {{ site.phone }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html" aria-label="위치 · {{ site.place }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><a href="apply.html" aria-label="상담 신청" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a><details class="nm-m nm-m-home"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="nm-panel shd" aria-label="모바일 메뉴"><div class="nm-panel-in"><template data-sc="for" list="{{ site.pages }}" as="p"><a href="{{ p.href }}" aria-current="{{ p.current }}"><span aria-hidden="true"></span>{{ p.label }}</a></template><a class="nm-panel-cta" href="apply.html">상담 신청 →</a><a class="nm-panel-tel num" href="tel:{{ site.tel }}">전화 {{ site.phone }}</a></div></nav></details>
 </div>
-<nav class="nm-tabs" aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><button type="button" data-nm-tab="curriculum" aria-expanded="false" style="min-height: 44px; border: 0; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">커리큘럼</button><button type="button" data-nm-tab="class" aria-expanded="false" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">수업 방식</button><button type="button" data-nm-tab="high" aria-expanded="false" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">고등부 · 입시</button><button type="button" data-nm-tab="about" aria-expanded="false" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">원장 소개</button><button type="button" data-nm-tab="notice" aria-expanded="false" aria-current="page" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418; box-shadow: inset 0 -3px 0 #0B7A55">공지</button><button type="button" data-nm-tab="letter" aria-expanded="false" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">네모 레터</button><button type="button" data-nm-tab="apply" aria-expanded="false" style="min-height: 44px; border: 0; border-left: 1px solid #E3E6EA; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; transition: background .2s, color .2s; background: #FFFFFF; color: #111418">상담 신청</button></nav>
+<nav class="nm-tabs" aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><template data-sc="for" list="{{ site.menu }}" as="t"><button type="button" class="nm-tab" data-nm-tab="{{ t.key }}" aria-expanded="false" aria-current="{{ t.current }}">{{ t.label }}</button></template></nav>
 </div></div>
-<div class="shd" data-nm-drop="curriculum" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 1 / span 1; padding: 14px 16px 18px; border-left: 0; border-right: 1px solid #E3E6EA"><a href="curriculum.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>중등과학</a><a href="curriculum.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>통합과학</a><a href="curriculum.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>수능 과탐Ⅰ</a><a href="curriculum.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>무학년제 안내</a></div></div></div><div class="shd" data-nm-drop="class" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 2 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="class.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>칠판 수업</a><a href="class.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>노트 필기</a><a href="class.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>숙지 · 질의응답</a><a href="class.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>수업 정원</a></div></div></div><div class="shd" data-nm-drop="high" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 3 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="high.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>내신반</a><a href="high.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>팀별 수업</a><a href="high.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>영재원 · 영재고 대비</a><a href="high.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>수능 집중 컨설팅</a><a href="high.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>입시 컨설팅</a></div></div></div><div class="shd" data-nm-drop="about" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 4 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="about.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>주광호 원장</a><a href="about.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>걸어온 길</a><a href="about.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>서당 같은 학원</a></div></div></div><div class="shd" data-nm-drop="notice" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 5 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="notice.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>전체 공지</a></div></div></div><div class="shd" data-nm-drop="letter" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 6 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="letter.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>최신 글</a><a href="letter.html#subscribe" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>뉴스레터 구독</a></div></div></div><div class="shd" data-nm-drop="apply" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div style="grid-column: 7 / span 1; padding: 14px 16px 18px; border-left: 1px solid #E3E6EA; border-right: 1px solid #E3E6EA"><a href="apply.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>상담 신청서</a><a href="tel:01095777469" style="display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #111418"><span aria-hidden="true" style="width: 5px; height: 5px; background: #111418"></span>전화 010-9577-7469</a></div></div></div>
+<template data-sc="for" list="{{ site.menu }}" as="t"><div class="shd" data-nm-drop="{{ t.key }}" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><div class="nm-col" data-first="{{ t.first }}" style="grid-column: {{ t.n }} / span 1"><template data-sc="for" list="{{ t.items }}" as="m"><a class="nm-item" href="{{ m.href }}"><span aria-hidden="true"></span>{{ m.label }}</a></template></div></div></div></template>
 </div>
 </div>
 </section>
-<main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid #E3E6EA">
-<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0B7A55"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #0B7A55; flex-shrink: 0"></span>공지</span>
+<main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--acc)"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--acc); flex-shrink: 0"></span>공지</span>
 <h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">학원 소식</h1></div>
-<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: #5D646E">상담 일정, 특강, 시험 대비 일정을 알려드립니다.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: var(--mute)">상담 일정, 특강, 시험 대비 일정을 알려드립니다.</p></div>
 </section>
-<section style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 104px"><div style="border-top: 1px solid #111418">
+<section style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 104px"><div style="border-top: 1px solid var(--ink)">
 <template data-sc="for" list="{{ items }}" as="n" hint-placeholder-count="5">
-<div style="border-bottom: 1px solid #E3E6EA">
-<button type="button" onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="width: 100%; min-height: 76px; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 28px; align-items: center; gap: 16px; padding: 18px 0; border: 0; background: none; font: inherit; color: #111418; text-align: left; cursor: pointer">
+<div style="border-bottom: 1px solid var(--line)">
+<button type="button" onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="width: 100%; min-height: 76px; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 28px; align-items: center; gap: 16px; padding: 18px 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer">
 <span style="{{ n.boxStyle }}">{{ n.k }}</span>
 <span style="font-size: 19px; font-weight: 700; letter-spacing: -0.02em">{{ n.title }}</span>
-<span style="font-size: 14px; color: #5D646E">{{ n.meta }}</span>
+<span style="font-size: 14px; color: var(--mute)">{{ n.meta }}</span>
 <span style="{{ n.icon }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
 </button>
 <template data-sc="if" value="{{ n.isOpen }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 0 0 28px 72px; font-size: 16px; line-height: 1.75; color: #3B4047; white-space: pre-line; animation: drop .35s cubic-bezier(.2,.7,.2,1) both">{{ n.body }}</div>
+<div style="padding: 0 0 28px 72px; font-size: 16px; line-height: 1.75; color: var(--ink-4); white-space: pre-line; animation: drop .35s cubic-bezier(.2,.7,.2,1) both">{{ n.body }}</div>
 </template>
 </div>
 </template>
@@ -172,162 +54,14 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 </main>
 
 
-<footer style="width: 100%; background: #111418; color: #9AA1AB; font-size: 14px">
+<footer style="width: 100%; background: var(--ink); color: var(--mute-4); font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid #FFFFFF; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: #3FD39A"></span></span>주광호샘의 네모과학</span><span>대치역 인근 청실종합상가</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 700">상담 문의</span><span class="num">010-9577-7469</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: #C7CCD3">커리큘럼</a><a href="class.html" style="color: #C7CCD3">수업 방식</a><a href="high.html" style="color: #C7CCD3">고등부 · 입시</a><a href="letter.html" style="color: #C7CCD3">네모 레터</a><a href="apply.html" style="color: #C7CCD3">상담 신청</a><a href="index.html" style="color: #C7CCD3">개인정보처리방침</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: var(--bg); font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--bg); box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: var(--acc-bright)"></span></span>{{ site.name }}</span><span>{{ site.address }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--bg); font-weight: 700">상담 문의</span><span class="num">{{ site.phone }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: var(--mute-7)">커리큘럼</a><a href="class.html" style="color: var(--mute-7)">수업 방식</a><a href="high.html" style="color: var(--mute-7)">고등부 · 입시</a><a href="letter.html" style="color: var(--mute-7)">네모 레터</a><a href="apply.html" style="color: var(--mute-7)">상담 신청</a><a href="index.html" style="color: var(--mute-7)">개인정보처리방침</a></div>
 </div>
 </footer>
 
 </template>
-<script>
-(function(){
-  class DCLogic {
-    constructor(props){ this.props = props || {}; this.state = {}; }
-    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
-    forceUpdate(){ schedule(); }
-  }
-  window.DCLogic = DCLogic;
-  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
-  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
-  function look(path, scope){
-    if (path === 'true') return true;
-    if (path === 'false') return false;
-    if (path === 'null') return null;
-    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
-    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
-    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
-  }
-  const str = (v) => (v == null ? '' : String(v));
-  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
-  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
-
-  /* ---- build a virtual copy of the page from the template ---- */
-  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
-  function renderNode(n, parent, scope){
-    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
-    if (n.nodeType !== 1) return;
-    if (n.localName === 'template' && n.dataset.sc){
-      if (n.dataset.sc === 'for'){
-        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
-        const as = n.getAttribute('as') || 'item';
-        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
-      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
-        renderChildren(n.content, parent, scope);
-      }
-      return;
-    }
-    const el = document.createElementNS(n.namespaceURI, n.localName);
-    el.__h = {};
-    for (const a of n.attributes){
-      if (a.name.startsWith('hint-')) continue;
-      const m = a.value.match(WHOLE);
-      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
-      if (m){
-        const v = look(m[1], scope);
-        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
-        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
-        if (v === false || v == null) continue;
-        el.setAttribute(a.name, str(v));
-      } else {
-        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
-      }
-    }
-    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
-    parent.appendChild(el);
-  }
-
-  /* ---- patch the live page in place, so nothing reloads ---- */
-  function bind(el, handlers){
-    el.__h = handlers; el.__b = el.__b || {};
-    for (const type in handlers){
-      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
-    }
-  }
-  function adopt(n){ // first mount of a new node: bind its handlers and value
-    if (n.nodeType !== 1) return n;
-    if (n.__h) bind(n, n.__h);
-    if (n.__val !== undefined) n.value = n.__val;
-    for (const c of n.childNodes) adopt(c);
-    return n;
-  }
-  function morph(o, n){
-    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
-    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
-    bind(o, n.__h || {});
-    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
-    morphChildren(o, n);
-  }
-  function morphChildren(op, np){
-    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
-    for (let i = 0; i < nc.length; i++){
-      const o = oc[i], n = nc[i];
-      if (!o){ op.appendChild(adopt(n)); continue; }
-      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
-        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
-        else morph(o, n);
-      } else op.replaceChild(adopt(n), o);
-    }
-    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
-  }
-
-  let comp, root, tpl, queued = false, composing = false;
-  document.addEventListener('compositionstart', () => { composing = true; });
-  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
-  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
-  function render(){
-    const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, comp.renderVals());
-    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
-    else morphChildren(root, frag);
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    root = document.getElementById('app'); tpl = document.getElementById('tpl');
-    comp = new window.Component({});
-    render();
-    if (comp.componentDidMount) comp.componentDidMount();
-  });
-})();
-</script>
-<script>
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { open: 0 }; }
-  renderVals() {
-    const N = [
-      ['상담', '[신규 원생 상담 일정]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['특강', '[방학 특강 안내]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['시험', '[고등부 내신 대비 일정]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['안내', '[휴원 일정]', '—', '[내용 — 학원 확인 후 작성]']
-    ];
-    const o = this.state.open;
-    return { items: N.map(([k, title, meta, body], i) => ({ k, title, meta, body, isOpen: o === i, open: o === i ? 'true' : 'false',
-      toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),
-      boxStyle: 'width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; transition: background .25s, color .25s; ' + (o === i ? 'background: #0B7A55; color: #FFFFFF' : 'background: #F4F5F7; color: #111418'),
-      icon: 'display: flex; justify-content: center; transition: transform .3s cubic-bezier(.2,.7,.2,1); transform: rotate(' + (o === i ? 45 : 0) + 'deg)' })) };
-  }
-}
-window.Component = Component;
-</script>
-<script>
-(function () {
-  var H = document.documentElement;
-  function set(k) {
-    if (k) H.setAttribute('data-nm-open', k); else H.removeAttribute('data-nm-open');
-    var b = document.querySelectorAll('[data-nm-tab]');
-    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-expanded', b[i].getAttribute('data-nm-tab') === k ? 'true' : 'false');
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-nm-tab]');
-    if (!t) return;
-    var k = t.getAttribute('data-nm-tab');
-    set(H.getAttribute('data-nm-open') === k ? null : k);
-  });
-  document.addEventListener('pointerdown', function (e) {
-    if (H.hasAttribute('data-nm-open') && !(e.target.closest && e.target.closest('[data-nm-tab], [data-nm-drop]'))) set(null);
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(null); });
-})();
-</script>
 </body>
 </html>
