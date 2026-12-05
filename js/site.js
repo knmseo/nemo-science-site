@@ -13,6 +13,7 @@
   // 상단 메뉴 탭: 누르면 바로 그 페이지로 갑니다. { 탭 이름, 링크, 이 탭에 속한 페이지 }
   //   cta: true 는 초록 버튼 탭(상담 신청). 탭은 몇 개든 넣을 수 있고, 칸 수는 자동으로 맞춰집니다.
   const MENU = [
+    { tab: '홈', link: 'index.html', pages: ['index'] },
     { tab: '커리큘럼', link: 'curriculum.html', pages: ['curriculum'] },
     { tab: '수업 방식', link: 'class.html', pages: ['class'] },
     { tab: '고등부 · 입시', link: 'high.html', pages: ['high'] },

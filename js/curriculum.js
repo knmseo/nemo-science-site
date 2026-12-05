@@ -24,9 +24,9 @@ class Component extends DCLogic {
     return {
       roadCount: S.length + '단계 중 ' + (i + 1) + '단계',
       steps: S.map((s, k) => ({ ...s, on: i === k ? 'true' : 'false', isOn: i === k, pick: () => this.setState({ i: k }),
-        dot: 'position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; transition: background .25s, border-color .25s; '
+        dot: 'position: absolute; left: 0; top: 2px; pointer-events: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; transition: background .25s, border-color .25s; '
           + (i === k ? 'background: var(--acc-bright); border: 2px solid var(--acc-bright)' : 'background: var(--ink); border: 2px solid var(--mute-3)'),
-        line: k === last ? 'display: none' : 'position: absolute; left: 11px; top: 26px; bottom: 0; width: 2px; background: var(--ink-3)',
+        line: k === last ? 'display: none' : 'position: absolute; left: 11px; top: 26px; bottom: 0; width: 2px; background: var(--ink-3); pointer-events: none',
         titleStyle: 'font-size: 21px; font-weight: 700; letter-spacing: -0.02em; transition: color .25s; color: ' + (i === k ? 'var(--acc-bright)' : 'var(--bg)'),
         bar: 'display: block; height: 100%; border-radius: 2px; background: var(--acc-bright); width: ' + Math.round((k + 1) / S.length * 100) + '%' })),
       cur: S[i]

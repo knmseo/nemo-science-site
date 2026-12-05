@@ -6,11 +6,11 @@
 <title>수업 방식 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
-<script defer src="js/site.js?v=9"></script>
-<script defer src="js/runtime.js?v=9"></script>
-<script defer src="js/class.js?v=9"></script>
-<script defer src="js/nav.js?v=9"></script>
+<link rel="stylesheet" href="css/style.css?v=10">
+<script defer src="js/site.js?v=10"></script>
+<script defer src="js/runtime.js?v=10"></script>
+<script defer src="js/class.js?v=10"></script>
+<script defer src="js/nav.js?v=10"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -41,7 +41,7 @@
 <template data-sc="for" list="{{ steps }}" as="s" hint-placeholder-count="4">
 <li style="aspect-ratio: 1 / 1; background: var(--bg); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
 <span class="num" style="width: 44px; height: 44px; border-radius: 10px; background: {{ s.c }}; color: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 800">{{ s.n }}</span>
-<span style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">{{ s.title }}</strong><span style="font-size: 15px; line-height: 1.6; color: var(--mute)">{{ s.body }}</span></span>
+<span style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">{{ s.title }}</strong><span style="font-size: 15px; line-height: 1.6; color: var(--mute); white-space: pre-line">{{ s.body }}</span></span>
 </li>
 </template>
 </ol></div>
