@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>네모과학 위치 · 네이버 지도</title>
+<!-- 원장 소개 페이지 '오시는 길'의 지도 칸에 들어가는 페이지입니다. 키는 js/site.js 의 NAVER_MAP_KEY 에서 넣습니다. -->
+<style>
+  html, body, #map { margin: 0; width: 100%; height: 100%; }
+  body { font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F3F4F6; color: #111418; }
+  .fb { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center;
+    background-image: linear-gradient(#E5E7EB 1px, transparent 1px), linear-gradient(90deg, #E5E7EB 1px, transparent 1px); background-size: 32px 32px; }
+  .fb strong { font-size: 18px; } .fb span { font-size: 15px; color: #5B6270; }
+  .fb a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #0B7A55; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .pin { padding: 8px 12px; border-radius: 10px; background: #111418; color: #fff; font: 700 13px/1 sans-serif; white-space: nowrap; transform: translate(-50%, -100%); position: relative; top: -6px; }
+  .pin::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #111418; }
+</style>
+<script src="js/site.js?v=13"></script>
+</head>
+<body>
+<div id="map"></div>
+<script>
+(function () {
+  var S = window.SITE, box = document.getElementById('map');
+  function fallback() {
+    box.innerHTML = '<div class="fb"><strong></strong><span></span><a target="_blank" rel="noopener">네이버 지도에서 보기 →</a></div>';
+    box.querySelector('strong').textContent = S.building.replace(/\s*\[.*?\]\s*/g, '');
+    box.querySelector('span').textContent = S.road + ' · ' + S.subway;
+    box.querySelector('a').href = S.naverMap;
+  }
+  if (!S.naverKey) return fallback();
+  window.navermap_authFailure = fallback;
+  var sc = document.createElement('script');
+  sc.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(S.naverKey) + '&submodules=geocoder';
+  sc.onerror = fallback;
+  sc.onload = function () {
+    naver.maps.Service.geocode({ query: S.road }, function (status, res) {
+      var a = status === naver.maps.Service.Status.OK && res.v2.addresses[0];
+      if (!a) return fallback();
+      var at = new naver.maps.LatLng(+a.y, +a.x);
+      var map = new naver.maps.Map(box, { center: at, zoom: 17, scaleControl: false, mapDataControl: false });
+      new naver.maps.Marker({ position: at, map: map, icon: { content: '<div class="pin">네모과학</div>' } });
+    });
+  };
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>

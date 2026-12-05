@@ -30,7 +30,9 @@ class Component extends DCLogic {
         titleStyle: 'font-size: 21px; font-weight: 700; letter-spacing: -0.02em; transition: color .25s; color: ' + (i === k ? 'var(--acc-bright)' : 'var(--bg)'),
         track: 'display: block; margin-top: 8px; height: 4px; border-radius: 2px; background: var(--ink-3); overflow: hidden; transition: opacity .25s; opacity: ' + (i === k ? 1 : 0),
         bar: 'display: block; height: 100%; border-radius: 2px; background: var(--acc-bright); width: ' + Math.round((k + 1) / S.length * 100) + '%' })),
-      cur: S[i]
+      // 세 단계를 같은 칸에 겹쳐 두고 선택된 것만 보이게: 카드 높이가 가장 긴 단계에 맞춰 고정됩니다.
+      details: S.map((s, k) => ({ ...s, hidden: k === i ? false : 'true',
+        style: 'grid-area: 1 / 1; display: flex; flex-direction: column; gap: 20px; visibility: ' + (k === i ? 'visible' : 'hidden') }))
     };
   }
 }

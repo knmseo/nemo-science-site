@@ -6,11 +6,11 @@
 <title>커리큘럼 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=12">
-<script defer src="js/site.js?v=12"></script>
-<script defer src="js/runtime.js?v=12"></script>
-<script defer src="js/curriculum.js?v=12"></script>
-<script defer src="js/nav.js?v=12"></script>
+<link rel="stylesheet" href="css/style.css?v=13">
+<script defer src="js/site.js?v=13"></script>
+<script defer src="js/runtime.js?v=13"></script>
+<script defer src="js/curriculum.js?v=13"></script>
+<script defer src="js/nav.js?v=13"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -43,15 +43,18 @@
 <template data-sc="for" list="{{ steps }}" as="t" hint-placeholder-count="3"><li style="position: relative"><span aria-hidden="true" style="{{ t.line }}"></span><span aria-hidden="true" style="{{ t.dot }}"></span><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="position: relative; width: 100%; margin: -10px 0 0 -10px; padding: 10px 0 36px 62px; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; -webkit-tap-highlight-color: transparent"><strong style="{{ t.titleStyle }}">{{ t.title }}</strong><span style="font-size: 16px; color: var(--mute-5)">{{ t.sub }}</span><span aria-hidden="true" style="{{ t.track }}"><span style="{{ t.bar }}"></span></span></button></li></template>
 </ol>
 </div></div>
-<div class="shd"><div style="height: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink); border-radius: 24px; padding: 44px 40px; display: flex; flex-direction: column; gap: 20px">
-<span class="num" style="font-size: 15px; font-weight: 700; color: var(--acc)">STEP {{ cur.n }}</span>
-<strong style="font-size: clamp(36px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.05em; line-height: 1">{{ cur.title }}</strong>
-<span style="font-size: 17px; line-height: 1.65; color: var(--ink-4)">{{ cur.lead }}</span>
+<div class="shd"><div style="height: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink); border-radius: 24px; padding: 44px 40px; display: grid">
+<template data-sc="for" list="{{ details }}" as="d" hint-placeholder-count="3"><div aria-hidden="{{ d.hidden }}" style="{{ d.style }}">
+
+<span class="num" style="font-size: 15px; font-weight: 700; color: var(--acc)">STEP {{ d.n }}</span>
+<strong style="font-size: clamp(36px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.05em; line-height: 1">{{ d.title }}</strong>
+<span style="font-size: 17px; line-height: 1.65; color: var(--ink-4)">{{ d.lead }}</span>
 <span style="margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--mute)">이 단계에서 다루는 것</span>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<template data-sc="for" list="{{ cur.topics }}" as="tp" hint-placeholder-count="4"><span style="aspect-ratio: 2 / 1; background: var(--panel-2); border-radius: 12px; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 16px; font-weight: 700">{{ tp }}</span></template>
+<template data-sc="for" list="{{ d.topics }}" as="tp" hint-placeholder-count="4"><span style="aspect-ratio: 2 / 1; background: var(--panel-2); border-radius: 12px; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 16px; font-weight: 700">{{ tp }}</span></template>
 </div>
-<span style="font-size: 15px; line-height: 1.6; color: var(--mute)">{{ cur.who }}</span>
+<span style="font-size: 15px; line-height: 1.6; color: var(--mute)">{{ d.who }}</span>
+</div></template>
 </div></div>
 </section>
 <section id="sat2028" style="background: var(--panel-2)">

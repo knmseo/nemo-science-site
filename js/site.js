@@ -9,6 +9,10 @@
   const ROAD = '서울특별시 강남구 남부순환로 2917';
   const BUILDING = '청실종합상가 [층·호수 확인 필요]';
   const SUBWAY = '3호선 대치역 인근';
+  // 네이버 지도 키 (네이버 클라우드 플랫폼 > Maps > Application 의 Client ID).
+  //   Application 등록 때 'Dynamic Map'과 'Geocoding'을 고르고, Web 서비스 URL에 https://knmseo.github.io 를 넣으세요.
+  //   비워 두면 지도 자리에 '네이버 지도에서 보기' 카드가 나옵니다.
+  const NAVER_MAP_KEY = '';
 
   // 상단 메뉴 탭: 누르면 바로 그 페이지로 갑니다. { 탭 이름, 링크, 이 탭에 속한 페이지 }
   //   cta: true 는 초록 버튼 탭(상담 신청). 탭은 몇 개든 넣을 수 있고, 칸 수는 자동으로 맞춰집니다.
@@ -45,7 +49,7 @@
   window.SITE = {
     name: NAME, phone: PHONE, tel: PHONE.replace(/-/g, ''), place: PLACE, address: ADDRESS,
     road: ROAD, building: BUILDING, subway: SUBWAY,
-    mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent(ROAD) + '&z=17&hl=ko&output=embed',
+    naverKey: NAVER_MAP_KEY,
     naverMap: 'https://map.naver.com/p/search/' + encodeURIComponent(ROAD),
     kakaoMap: 'https://map.kakao.com/link/search/' + encodeURIComponent(ROAD),
     menu: MENU.map((m) => ({ label: m.tab, link: m.link, cls: m.cta ? 'nm-tab nm-tab-cta' : 'nm-tab',
