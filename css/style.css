@@ -162,6 +162,16 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  footer>div{padding:32px 20px!important;gap:24px!important}
 }
 
+/* ----- 작은 데스크톱 (901~1199px): 정사각형 상담 상자 안 글자·여백 줄이기 ----- */
+@media (min-width: 901px) and (max-width: 1199px){
+ .nm-cta{padding:20px!important;gap:12px!important}
+ .nm-cta strong{font-size:22px!important}
+ .nm-cta>span:last-child{gap:8px!important}
+ .nm-cta>span:last-child>span:first-child{padding:13px 16px!important;font-size:16px!important}
+ .nm-cta>span:last-child>span:last-child{font-size:13px!important}
+ .nm-notice{padding:20px!important}
+}
+
 /* ----- 태블릿 (601~900px) ----- */
 @media (min-width: 601px) and (max-width: 900px){
  .nm-bento{grid-template-columns:repeat(2,minmax(0,1fr))!important}
