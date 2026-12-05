@@ -6,11 +6,11 @@
 <title>커리큘럼 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
-<script defer src="js/site.js?v=11"></script>
-<script defer src="js/runtime.js?v=11"></script>
-<script defer src="js/curriculum.js?v=11"></script>
-<script defer src="js/nav.js?v=11"></script>
+<link rel="stylesheet" href="css/style.css?v=12">
+<script defer src="js/site.js?v=12"></script>
+<script defer src="js/runtime.js?v=12"></script>
+<script defer src="js/curriculum.js?v=12"></script>
+<script defer src="js/nav.js?v=12"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -40,7 +40,7 @@
 <div class="shd"><div style="height: 100%; box-sizing: border-box; background: var(--ink); color: var(--bg); border-radius: 24px; padding: 44px 40px 20px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 17px; color: var(--mute-5)"><span>무학년제 로드맵</span><span class="num">{{ roadCount }}</span></div>
 <ol aria-label="단계 선택" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
-<template data-sc="for" list="{{ steps }}" as="t" hint-placeholder-count="3"><li style="position: relative"><span aria-hidden="true" style="{{ t.line }}"></span><span aria-hidden="true" style="{{ t.dot }}"></span><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="position: relative; width: 100%; margin: -10px 0 0 -10px; padding: 10px 0 36px 62px; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; -webkit-tap-highlight-color: transparent"><strong style="{{ t.titleStyle }}">{{ t.title }}</strong><span style="font-size: 16px; color: var(--mute-5)">{{ t.sub }}</span><template data-sc="if" value="{{ t.isOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: block; margin-top: 8px; height: 4px; border-radius: 2px; background: var(--ink-3); overflow: hidden"><span style="{{ t.bar }}"></span></span></template></button></li></template>
+<template data-sc="for" list="{{ steps }}" as="t" hint-placeholder-count="3"><li style="position: relative"><span aria-hidden="true" style="{{ t.line }}"></span><span aria-hidden="true" style="{{ t.dot }}"></span><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="position: relative; width: 100%; margin: -10px 0 0 -10px; padding: 10px 0 36px 62px; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; -webkit-tap-highlight-color: transparent"><strong style="{{ t.titleStyle }}">{{ t.title }}</strong><span style="font-size: 16px; color: var(--mute-5)">{{ t.sub }}</span><span aria-hidden="true" style="{{ t.track }}"><span style="{{ t.bar }}"></span></span></button></li></template>
 </ol>
 </div></div>
 <div class="shd"><div style="height: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink); border-radius: 24px; padding: 44px 40px; display: flex; flex-direction: column; gap: 20px">

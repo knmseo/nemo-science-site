@@ -28,6 +28,7 @@ class Component extends DCLogic {
           + (i === k ? 'background: var(--acc-bright); border: 2px solid var(--acc-bright)' : 'background: var(--ink); border: 2px solid var(--mute-3)'),
         line: k === last ? 'display: none' : 'position: absolute; left: 11px; top: 26px; bottom: 0; width: 2px; background: var(--ink-3); pointer-events: none',
         titleStyle: 'font-size: 21px; font-weight: 700; letter-spacing: -0.02em; transition: color .25s; color: ' + (i === k ? 'var(--acc-bright)' : 'var(--bg)'),
+        track: 'display: block; margin-top: 8px; height: 4px; border-radius: 2px; background: var(--ink-3); overflow: hidden; transition: opacity .25s; opacity: ' + (i === k ? 1 : 0),
         bar: 'display: block; height: 100%; border-radius: 2px; background: var(--acc-bright); width: ' + Math.round((k + 1) / S.length * 100) + '%' })),
       cur: S[i]
     };
