@@ -6,11 +6,11 @@
 <title>주광호샘의 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
-<script defer src="js/site.js?v=7"></script>
-<script defer src="js/runtime.js?v=7"></script>
-<script defer src="js/index.js?v=7"></script>
-<script defer src="js/nav.js?v=7"></script>
+<link rel="stylesheet" href="css/style.css?v=8">
+<script defer src="js/site.js?v=8"></script>
+<script defer src="js/runtime.js?v=8"></script>
+<script defer src="js/index.js?v=8"></script>
+<script defer src="js/nav.js?v=8"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -26,9 +26,9 @@
 <span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">{{ site.name }}</span>
 <a href="tel:{{ site.tel }}" aria-label="전화 상담 {{ site.phone }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html#location" aria-label="오시는 길 · {{ site.place }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><details class="nm-m nm-m-home"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="nm-panel shd" aria-label="모바일 메뉴"><div class="nm-panel-in"><template data-sc="for" list="{{ site.pages }}" as="p"><a href="{{ p.href }}" aria-current="{{ p.current }}"><span aria-hidden="true"></span>{{ p.label }}</a></template><a class="nm-panel-cta" href="apply.html">상담 신청 →</a><a class="nm-panel-tel num" href="tel:{{ site.tel }}">전화 {{ site.phone }}</a></div></nav></details>
 </div>
-<nav class="nm-tabs" aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat({{ site.cols }}, minmax(0, 1fr))"><template data-sc="for" list="{{ site.menu }}" as="t"><template data-sc="if" value="{{ t.drop }}"><button type="button" class="nm-tab" data-nm-tab="{{ t.key }}" aria-expanded="false" aria-current="{{ t.current }}">{{ t.label }}</button></template><template data-sc="if" value="{{ t.link }}"><a class="nm-tab nm-tab-cta" href="{{ t.link }}" aria-current="{{ t.current }}">{{ t.label }}</a></template></template></nav>
+<nav class="nm-tabs" aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat({{ site.cols }}, minmax(0, 1fr))"><template data-sc="for" list="{{ site.menu }}" as="t"><a class="{{ t.cls }}" href="{{ t.link }}" aria-current="{{ t.current }}">{{ t.label }}</a></template></nav>
 </div></div>
-<template data-sc="for" list="{{ site.drops }}" as="t"><div class="shd" data-nm-drop="{{ t.key }}" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat({{ site.cols }}, minmax(0, 1fr))"><div class="nm-col" data-first="{{ t.first }}" style="grid-column: {{ t.n }} / span 1"><template data-sc="for" list="{{ t.items }}" as="m"><a class="nm-item" href="{{ m.href }}"><span aria-hidden="true"></span>{{ m.label }}</a></template></div></div></div></template>
+
 </div>
 </div>
 </section>
@@ -69,9 +69,9 @@
 <span style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700"><span style="color: var(--acc-soft)">목표: 수능 과학을 초·중등 시기에 마무리</span><span>자세히 →</span></span>
 </a>
 
-<a class="shd nm-about" href="about.html" style="grid-column: 3 / span 2; grid-row: 4 / span 2; background: var(--plum-soft); border-radius: 18px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--ink)">
-<span style="padding: 28px; display: flex; flex-direction: column; gap: 16px"><strong style="font-size: 24px; font-weight: 800">원장 주광호</strong><span style="font-size: 15px; line-height: 1.6; color: var(--plum-dark)">통합과학 1세대 강사. 아이의 마음까지 보듬는 서당 같은 학원을 만듭니다.</span><span style="margin-top: auto; display: flex; gap: 28px"><span><strong class="num" style="display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.04em">30년+</strong><span style="font-size: 13px; color: var(--plum)">과학 강의</span></span><span><strong class="num" style="display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.04em">2010</strong><span style="font-size: 13px; color: var(--plum)">대치동 개원</span></span></span></span>
-<span style="position: relative; background: var(--plum-light)"><img src="images/jkh.png" alt="주광호 원장" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 30%"></span>
+<a class="shd nm-about" href="about.html" style="grid-column: 3 / span 2; grid-row: 4 / span 2; background: var(--ink); color: var(--bg); border-radius: 18px; box-sizing: border-box; overflow: hidden; padding: 40px 36px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<span style="display: flex; flex-direction: column; gap: 16px"><span aria-hidden="true" style="font-family: Georgia, 'Times New Roman', serif; font-size: 72px; line-height: 0.5; height: 36px; color: var(--acc-bright)">“</span><span style="font-size: clamp(22px, 2.2vw, 28px); line-height: 1.5; font-weight: 500; letter-spacing: -0.02em">아이들이 힘들지 않게, 아픈 곳까지 감싸 안으며 함께 크는 곳.</span><span aria-hidden="true" style="align-self: flex-end; font-family: Georgia, 'Times New Roman', serif; font-size: 72px; line-height: 0.5; height: 36px; color: var(--acc-bright)">”</span></span>
+<span style="display: flex; align-items: center; gap: 16px"><img src="images/profile-placeholder.svg" alt="" width="64" height="64" style="width: 64px; height: 64px; border-radius: 50%; display: block; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px; font-weight: 700">주광호 원장</strong><span style="font-size: 15px; color: var(--mute-5)">과학 · 통합과학 1세대 · 대치동 2010~</span></span></span>
 </a>
 
 <a class="shd nm-class" href="class.html" style="grid-column: 1 / span 2; grid-row: 6; background: var(--warn-soft); border-radius: 18px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden; color: var(--ink)">

@@ -31,11 +31,11 @@ html 파일에는 화면 구조와 문구만 있습니다. 글자를 고칠 때�
 - **전화번호, 주소, 학원 이름**: `js/site.js` 맨 위 (상단 메뉴, 휴대폰 메뉴, 푸터에 한 번에 반영)
 - **오시는 길 주소와 지도**: `js/site.js`의 `ROAD`(도로명 주소, 지도가 이 주소로 찾음), `BUILDING`(건물·층·호수), `SUBWAY`
 - **개인정보처리방침**: `privacy.html`에서 문장을 바로 고칩니다. 상담 신청서의 동의 문구는 `apply.html`에 있습니다
-- **상단 메뉴 탭과 펼침 메뉴 항목**: `js/site.js`의 `MENU`. 링크 끝의 `#이름`은 그 페이지 안의 위치로 바로 이동합니다
-  - 이동할 수 있는 위치: `curriculum.html#middle`·`#integrated`·`#csat`(그 단계 탭이 열림)·`#sat2028`,
-    `class.html#steps`·`#size`, `high.html#naesin`·`#team`·`#gifted`·`#csat`·`#consult`(그 항목이 펼쳐짐),
-    `about.html#career`·`#philosophy`, `letter.html#subscribe`
-  - 탭에 `items` 대신 `link`를 쓰면 펼침 없이 바로 이동하는 초록 버튼이 됩니다 (지금은 상담 신청)
+- **상단 메뉴 탭**: `js/site.js`의 `MENU`. 탭을 누르면 바로 그 페이지로 갑니다 (펼침 메뉴 없음). `cta: true`는 초록 버튼 탭입니다
+  - 페이지 안 위치로 바로 가는 주소도 쓸 수 있습니다: `curriculum.html#middle`·`#integrated`·`#csat`(그 단계가 선택됨),
+    `high.html#naesin`·`#team`·`#gifted`·`#csat`·`#consult`(그 항목이 펼쳐짐), `about.html#career`·`#philosophy`·`#location`, `letter.html#subscribe`
+- **원장 사진(인용 카드의 동그란 사진)**: 지금은 빈 자리 그림 `images/profile-placeholder.svg`입니다. 사진이 생기면 `about.html`과 `index.html`의 `profile-placeholder.svg`를 사진 파일 이름으로 바꾸면 됩니다
+- **커리큘럼 로드맵(단계 이름, 설명, 다루는 내용)**: `js/curriculum.js`의 `S`
 - **휴대폰 메뉴(☰) 목록**: `js/site.js`의 `PAGES`
 - **색**: `css/style.css` 맨 위 `:root`. 예를 들어 `--acc`(포인트 초록)를 바꾸면 버튼·링크·선택 표시가 모두 바뀝니다
 - **공지 목록**: `js/site.js`의 `NOTICES` 한 곳. 홈 오른쪽 공지사항(위에서 4개)과 공지 페이지에 같이 나옵니다
@@ -46,8 +46,8 @@ html 파일에는 화면 구조와 문구만 있습니다. 글자를 고칠 때�
 
 ## 고친 뒤 꼭 할 일: `?v=` 숫자 올리기
 
-`css/` 또는 `js/` 안의 파일을 고쳤다면, **모든 html 파일**의 `?v=` 숫자를 하나 올려 주세요 (예: `?v=7` → `?v=8`).
-VS Code에서 `Cmd+Shift+H`(전체 바꾸기)로 `?v=7`을 `?v=8`로 바꾸면 한 번에 됩니다.
+`css/` 또는 `js/` 안의 파일을 고쳤다면, **모든 html 파일**의 `?v=` 숫자를 하나 올려 주세요 (예: `?v=8` → `?v=9`).
+VS Code에서 `Cmd+Shift+H`(전체 바꾸기)로 `?v=8`을 `?v=9`로 바꾸면 한 번에 됩니다.
 이 숫자를 올리지 않으면 방문자 브라우저에 예전 파일이 남아 있어 바뀐 내용이 안 보일 수 있습니다.
 html 파일만 고쳤다면 올리지 않아도 됩니다.
 
