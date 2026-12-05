@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>고등부 · 입시 · 네모과학</title>
+<title>수업 소개 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
-<script defer src="js/site.js?v=13"></script>
-<script defer src="js/runtime.js?v=13"></script>
-<script defer src="js/high.js?v=13"></script>
-<script defer src="js/nav.js?v=13"></script>
+<link rel="stylesheet" href="css/style.css?v=14">
+<script defer src="js/site.js?v=14"></script>
+<script defer src="js/runtime.js?v=14"></script>
+<script defer src="js/high.js?v=14"></script>
+<script defer src="js/nav.js?v=14"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -32,14 +32,28 @@
 </div>
 </section>
 <main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid var(--line)">
-<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--acc)"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--acc); flex-shrink: 0"></span>고등부 · 입시</span>
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--acc)"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--acc); flex-shrink: 0"></span>수업 소개</span>
 <h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">과학 수업에서 대학 진학까지</h1></div>
 <div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: var(--mute)">고등부는 내신과 수능, 그리고 입시 컨설팅을 함께 봅니다. 재원생의 대학 진학이 목표입니다.</p></div>
 </section>
+<section id="timetable" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em">주간 시간표</h2><span style="font-size: 15px; color: var(--mute)">[예시 시간표 — 반별 시간은 학원 확인 후 확정]</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><template data-sc="for" list="{{ ttKinds }}" as="k" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-4)"><span aria-hidden="true" style="{{ k.swatch }}"></span>{{ k.name }}</span></template></div>
+</div>
+<div class="shd"><div style="border: 1px solid var(--ink); border-radius: 20px; overflow-x: auto; background: var(--bg)">
+<div role="table" aria-label="주간 시간표 (예시)" style="display: grid; grid-template-columns: 64px repeat(6, minmax(100px, 1fr)); grid-template-rows: 52px repeat(16, 28px) 12px; min-width: 700px">
+<template data-sc="for" list="{{ ttDays }}" as="d" hint-placeholder-count="6"><span role="columnheader" style="{{ d.style }}">{{ d.name }}</span></template>
+<template data-sc="for" list="{{ ttHours }}" as="h" hint-placeholder-count="8"><span class="num" style="{{ h.style }}">{{ h.label }}</span></template>
+<template data-sc="for" list="{{ ttCells }}" as="c" hint-placeholder-count="48"><span aria-hidden="true" style="{{ c }}"></span></template>
+<template data-sc="for" list="{{ ttBlocks }}" as="b" hint-placeholder-count="10"><div role="cell" style="{{ b.style }}"><strong style="font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25">{{ b.title }}</strong><span class="num" style="font-size: 12px; opacity: 0.75">{{ b.time }}</span></div></template>
+</div>
+</div></div>
+</section>
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start">
 <div class="shd" style=""><div style="display: flex; flex-direction: column; gap: 1px; background: var(--ink); border: 1px solid var(--ink); border-radius: 18px; overflow: hidden">
-<div style="background: var(--acc); color: var(--bg); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 14px; color: var(--acc-soft-2)">신규 원생</span><strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">초등 고학년 – 고1</strong></div>
-<div style="background: var(--bg); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 14px; color: var(--mute)">고2 · 고3</span><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3">선별된 재원생 대상<br>수능 집중 컨설팅</strong></div>
+<a href="#timetable" class="nm-tile nm-tile-green" style="background: var(--acc); color: var(--bg); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--acc-soft-2)">신규 원생<span class="nm-tile-go" aria-hidden="true">→</span></span><strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">초등 고학년 – 고1</strong></a>
+<a href="#csat" class="nm-tile nm-tile-white" style="background: var(--bg); color: var(--ink); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--mute)">고2 · 고3<span class="nm-tile-go" aria-hidden="true">→</span></span><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3">선별된 재원생 대상<br>수능 집중 컨설팅</strong></a>
 </div></div>
 <div><div style="border-top: 1px solid var(--ink)">
 <template data-sc="for" list="{{ items }}" as="n" hint-placeholder-count="5">
@@ -70,7 +84,7 @@
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: var(--bg); font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--bg); box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: var(--acc-bright)"></span></span>{{ site.name }}</span><a href="about.html#location" style="color: inherit">{{ site.address }} · 오시는 길</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--bg); font-weight: 700">상담 문의</span><span class="num">{{ site.phone }}</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: var(--mute-7)">커리큘럼</a><a href="class.html" style="color: var(--mute-7)">수업 방식</a><a href="high.html" style="color: var(--mute-7)">고등부 · 입시</a><a href="letter.html" style="color: var(--mute-7)">네모 레터</a><a href="apply.html" style="color: var(--mute-7)">상담 신청</a><a href="privacy.html" style="color: var(--mute-7)">개인정보처리방침</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: var(--mute-7)">커리큘럼</a><a href="class.html" style="color: var(--mute-7)">수업 방식</a><a href="high.html" style="color: var(--mute-7)">수업 소개</a><a href="letter.html" style="color: var(--mute-7)">네모 레터</a><a href="apply.html" style="color: var(--mute-7)">상담 신청</a><a href="privacy.html" style="color: var(--mute-7)">개인정보처리방침</a></div>
 </div>
 </footer>
 

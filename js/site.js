@@ -21,7 +21,7 @@
     { tab: '학원 소개', link: 'about.html', pages: ['about'] },
     { tab: '커리큘럼', link: 'curriculum.html', pages: ['curriculum'] },
     { tab: '수업 방식', link: 'class.html', pages: ['class'] },
-    { tab: '고등부 · 입시', link: 'high.html', pages: ['high'] },
+    { tab: '수업 소개', link: 'high.html', pages: ['high'] },
     { tab: '소식', link: 'notice.html', pages: ['notice', 'letter'] },
     { tab: '상담 신청', link: 'apply.html', pages: ['apply'], cta: true }
   ];
@@ -29,7 +29,7 @@
   // 휴대폰 메뉴(☰) 목록: ['페이지', '이름', '링크']  (상담 신청 버튼과 전화번호는 목록 아래에 따로 있습니다)
   const PAGES = [
     ['index', '홈', 'index.html'], ['about', '원장 소개', 'about.html'], ['curriculum', '커리큘럼', 'curriculum.html'],
-    ['class', '수업 방식', 'class.html'], ['high', '고등부 · 입시', 'high.html'], ['notice', '공지사항', 'notice.html'], ['letter', '네모 레터', 'letter.html'],
+    ['class', '수업 방식', 'class.html'], ['high', '수업 소개', 'high.html'], ['notice', '공지사항', 'notice.html'], ['letter', '네모 레터', 'letter.html'],
     ['location', '오시는 길', 'about.html#location']
   ];
 
