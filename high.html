@@ -6,11 +6,11 @@
 <title>수업 소개 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
-<script defer src="js/site.js?v=14"></script>
-<script defer src="js/runtime.js?v=14"></script>
-<script defer src="js/high.js?v=14"></script>
-<script defer src="js/nav.js?v=14"></script>
+<link rel="stylesheet" href="css/style.css?v=15">
+<script defer src="js/site.js?v=15"></script>
+<script defer src="js/runtime.js?v=15"></script>
+<script defer src="js/high.js?v=15"></script>
+<script defer src="js/nav.js?v=15"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -52,8 +52,8 @@
 </section>
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start">
 <div class="shd" style=""><div style="display: flex; flex-direction: column; gap: 1px; background: var(--ink); border: 1px solid var(--ink); border-radius: 18px; overflow: hidden">
-<a href="#timetable" class="nm-tile nm-tile-green" style="background: var(--acc); color: var(--bg); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--acc-soft-2)">신규 원생<span class="nm-tile-go" aria-hidden="true">→</span></span><strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">초등 고학년 – 고1</strong></a>
-<a href="#csat" class="nm-tile nm-tile-white" style="background: var(--bg); color: var(--ink); aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--mute)">고2 · 고3<span class="nm-tile-go" aria-hidden="true">→</span></span><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3">선별된 재원생 대상<br>수능 집중 컨설팅</strong></a>
+<button type="button" class="nm-tile" aria-pressed="{{ tiles.a.on }}" onClick="{{ tiles.a.pick }}" style="{{ tiles.a.box }}"><span style="{{ tiles.a.label }}">신규 원생</span><strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">초등 고학년 – 고1</strong></button>
+<button type="button" class="nm-tile" aria-pressed="{{ tiles.b.on }}" onClick="{{ tiles.b.pick }}" style="{{ tiles.b.box }}"><span style="{{ tiles.b.label }}">고2 · 고3</span><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3">선별된 재원생 대상<br>수능 집중 컨설팅</strong></button>
 </div></div>
 <div><div style="border-top: 1px solid var(--ink)">
 <template data-sc="for" list="{{ items }}" as="n" hint-placeholder-count="5">

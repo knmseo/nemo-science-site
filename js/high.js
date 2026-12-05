@@ -3,7 +3,7 @@
 // 메뉴 링크 high.html#naesin 등은 아래 목록 맨 앞의 id로 그 항목을 펼칩니다.
 const IDS = () => ['naesin', 'team', 'gifted', 'csat', 'consult'];
 class Component extends DCLogic {
-  constructor(p) { super(p); const k = IDS().indexOf(location.hash.slice(1)); this.state = { open: k >= 0 ? k : 0 }; }
+  constructor(p) { super(p); const k = IDS().indexOf(location.hash.slice(1)); this.state = { open: k >= 0 ? k : 0, tile: 0 }; }
   componentDidMount() {
     this._hash = () => { const k = IDS().indexOf(location.hash.slice(1)); if (k >= 0) this.setState({ open: k }); };
     window.addEventListener('hashchange', this._hash);
@@ -45,6 +45,12 @@ class Component extends DCLogic {
         style: 'grid-column: ' + (d + 2) + '; grid-row: ' + row(a) + ' / ' + row(z) + '; margin: 3px 4px; padding: 8px 10px; border-radius: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; z-index: 1; ' + KIND[kind][1] })),
       ttKinds: Object.keys(KIND).map((k) => ({ name: KIND[k][0], swatch: 'width: 14px; height: 14px; border-radius: 4px; display: inline-block; ' + KIND[k][1] }))
     };
+    // 신규 원생 / 고2·고3 상자: 누른 쪽이 초록색이 됩니다 (보여주기용, 이동 없음)
+    const tile = (k) => { const on = this.state.tile === k; return { on: on ? 'true' : 'false', pick: () => this.setState({ tile: k }),
+      box: 'width: 100%; border: 0; font: inherit; text-align: left; aspect-ratio: 2 / 1; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; '
+        + (on ? 'background: var(--acc); color: var(--bg)' : 'background: var(--bg); color: var(--ink)'),
+      label: 'font-size: 14px; transition: color .3s; color: ' + (on ? 'var(--acc-soft-2)' : 'var(--mute)') }; };
+    tt.tiles = { a: tile(0), b: tile(1) };
     const o = this.state.open;
     return { ...tt, items: N.map(([id, k, title, meta, body], i) => ({ id, k, title, meta, body, isOpen: o === i, open: o === i ? 'true' : 'false',
       toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),

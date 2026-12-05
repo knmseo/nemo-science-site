@@ -107,7 +107,7 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  .nm-navcard>div:first-child>span{font-size:15px!important;padding:0 12px!important}
  .nm-tabs,.nm-homenav [style*="top: calc(100% + 8px)"]{display:none!important}
  /* 홈: 상자들을 한 줄로 */
- .nm-bento{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:12px!important}
+ .nm-bento{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;grid-template-rows:none!important;gap:12px!important}
  .nm-bento>*{grid-column:1 / -1!important;grid-row:auto!important}
  [style*="padding: 14px 12px 104px"]{padding:12px 12px 56px!important}
  .nm-hero{height:min(560px,calc(100svh - 80px))}
@@ -186,10 +186,7 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 #app [id]{scroll-margin-top:16px}
 @media (max-width: 900px){#app [id]{scroll-margin-top:72px}}
 
-/* ===== 수업 소개: 신규 원생 / 고2·고3 상자 (누를 수 있는 모양) ===== */
-.nm-tile{cursor:pointer;text-decoration:none;transition:background .2s,filter .2s,transform .15s}
-.nm-tile-go{display:inline-block;font-size:18px;font-weight:700;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
-.nm-tile:hover .nm-tile-go,.nm-tile:focus-visible .nm-tile-go{transform:translateX(4px)}
-.nm-tile-green:hover{filter:brightness(1.08)}
-.nm-tile-white:hover{background:var(--panel)!important}
+/* ===== 수업 소개: 신규 원생 / 고2·고3 상자 (누르면 초록색이 옮겨감) ===== */
+.nm-tile{cursor:pointer;transition:background-color .35s cubic-bezier(.2,.7,.2,1),color .35s,transform .15s;-webkit-tap-highlight-color:transparent}
+.nm-tile[aria-pressed="false"]:hover{background:var(--panel)!important}
 .nm-tile:active{transform:scale(.99)}
