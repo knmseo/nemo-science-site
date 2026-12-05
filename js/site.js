@@ -6,29 +6,41 @@
   const PLACE = '대치역 청실종합상가';        // 상단 위치 아이콘 설명
   const ADDRESS = '대치역 인근 청실종합상가';  // 푸터 주소
 
-  // 상단 메뉴 탭과 펼침 메뉴: ['키', '탭 이름', [['항목 이름', '링크'], ...]]
+  // 상단 메뉴. 탭 하나에 { 탭 이름, 이 탭에 속한 페이지, 펼침 항목 } 하나씩입니다.
+  //   items: [['항목 이름', '링크'], ...]  링크 끝의 #이름 은 그 페이지 안의 위치로 바로 이동합니다.
+  //   items 대신 link를 쓰면 펼침 없이 바로 이동하는 초록 버튼 탭이 됩니다 (상담 신청).
+  //   탭은 10개까지 넣을 수 있고, 칸 수는 자동으로 맞춰집니다.
   const MENU = [
-    ['curriculum', '커리큘럼', [['중등과학', 'curriculum.html'], ['통합과학', 'curriculum.html'], ['수능 과탐Ⅰ', 'curriculum.html'], ['무학년제 안내', 'curriculum.html']]],
-    ['class', '수업 방식', [['칠판 수업', 'class.html'], ['노트 필기', 'class.html'], ['숙지 · 질의응답', 'class.html'], ['수업 정원', 'class.html']]],
-    ['high', '고등부 · 입시', [['내신반', 'high.html'], ['팀별 수업', 'high.html'], ['영재원 · 영재고 대비', 'high.html'], ['수능 집중 컨설팅', 'high.html'], ['입시 컨설팅', 'high.html']]],
-    ['about', '원장 소개', [['주광호 원장', 'about.html'], ['걸어온 길', 'about.html'], ['서당 같은 학원', 'about.html']]],
-    ['notice', '공지', [['전체 공지', 'notice.html']]],
-    ['letter', '네모 레터', [['최신 글', 'letter.html'], ['뉴스레터 구독', 'letter.html#subscribe']]],
-    ['apply', '상담 신청', [['상담 신청서', 'apply.html'], ['전화 ' + PHONE, 'tel:' + PHONE.replace(/-/g, '')]]]
+    { tab: '커리큘럼', pages: ['curriculum'], items: [
+      ['무학년제 안내', 'curriculum.html'], ['중등과학', 'curriculum.html#middle'], ['통합과학', 'curriculum.html#integrated'],
+      ['수능 과탐Ⅰ', 'curriculum.html#csat'], ['2028 수능 변화', 'curriculum.html#sat2028']] },
+    { tab: '수업 방식', pages: ['class'], items: [
+      ['수업 4단계', 'class.html#steps'], ['수업 정원', 'class.html#size']] },
+    { tab: '고등부 · 입시', pages: ['high'], items: [
+      ['내신반', 'high.html#naesin'], ['팀별 수업', 'high.html#team'], ['영재원 · 영재고 대비', 'high.html#gifted'],
+      ['수능 · 입시 컨설팅', 'high.html#csat']] },
+    { tab: '원장 소개', pages: ['about'], items: [
+      ['주광호 원장', 'about.html'], ['걸어온 길', 'about.html#career'], ['교육 철학', 'about.html#philosophy']] },
+    { tab: '소식', pages: ['notice', 'letter'], items: [
+      ['공지사항', 'notice.html'], ['네모 레터', 'letter.html'], ['뉴스레터 구독', 'letter.html#subscribe']] },
+    { tab: '상담 신청', pages: ['apply'], link: 'apply.html' }
   ];
 
-  // 휴대폰 메뉴(☰) 목록: ['키', '이름', '링크']
+  // 휴대폰 메뉴(☰) 목록: ['페이지', '이름', '링크']  (상담 신청 버튼과 전화번호는 목록 아래에 따로 있습니다)
   const PAGES = [
     ['index', '홈', 'index.html'], ['curriculum', '커리큘럼', 'curriculum.html'], ['class', '수업 방식', 'class.html'],
-    ['high', '고등부 · 입시', 'high.html'], ['about', '원장 소개', 'about.html'], ['notice', '공지', 'notice.html'], ['letter', '네모 레터', 'letter.html']
+    ['high', '고등부 · 입시', 'high.html'], ['about', '원장 소개', 'about.html'], ['notice', '공지사항', 'notice.html'], ['letter', '네모 레터', 'letter.html']
   ];
 
   // ---- 아래는 고칠 필요 없습니다 ----
   const here = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   window.SITE = {
     name: NAME, phone: PHONE, tel: PHONE.replace(/-/g, ''), place: PLACE, address: ADDRESS,
-    menu: MENU.map(([key, label, items], i) => ({ key, label, n: i + 1, first: i === 0, current: key === here ? 'page' : false,
-      items: items.map(([label, href]) => ({ label, href })) })),
+    menu: MENU.map((m, i) => ({ key: 't' + i, label: m.tab, n: i + 1, first: i === 0,
+      current: m.pages.includes(here) ? 'page' : false, drop: !!m.items, link: m.link || false,
+      items: (m.items || []).map(([label, href]) => ({ label, href })) })),
+    cols: MENU.length,
     pages: PAGES.map(([key, label, href]) => ({ key, label, href, current: key === here ? 'page' : false }))
   };
+  window.SITE.drops = window.SITE.menu.filter((m) => m.drop);
 }

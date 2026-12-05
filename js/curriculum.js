@@ -1,7 +1,19 @@
 // 커리큘럼 페이지 전용
 {
+const STEP_IDS = ['middle', 'integrated', 'csat'];  // 메뉴 링크 curriculum.html#middle 등이 여는 단계 (순서 = 단계 순서)
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { i: 0 }; }
+  constructor(p) { super(p); this.state = { i: Math.max(0, STEP_IDS.indexOf(location.hash.slice(1))) }; }
+  componentDidMount() {
+    this._hash = () => {
+      const k = STEP_IDS.indexOf(location.hash.slice(1));
+      if (k < 0) return;
+      this.setState({ i: k });
+      const el = document.getElementById('steps'); if (el) (window.nmScrollTo || ((e) => e.scrollIntoView()))(el);
+    };
+    window.addEventListener('hashchange', this._hash);
+    if (STEP_IDS.indexOf(location.hash.slice(1)) >= 0) setTimeout(this._hash, 0);
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this._hash); }
   renderVals() {
     const tabStyle = (on) => 'min-height: 48px; padding: 0 20px; border: 0; font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: var(--ink); color: var(--bg); font-weight: 700' : 'background: transparent; color: var(--mute)');
     const track = (idx) => 'display: flex; gap: 48px; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform: translateX(calc(' + (-idx * 100) + '% - ' + (idx * 48) + 'px))';
