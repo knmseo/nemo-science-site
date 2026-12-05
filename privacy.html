@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 · 네모과학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+<script defer src="js/site.js?v=4"></script>
+<script defer src="js/runtime.js?v=4"></script>
+<script defer src="js/privacy.js?v=4"></script>
+<script defer src="js/nav.js?v=4"></script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<section class="nm-homenav" style="position: relative; z-index: 10; padding: 16px 12px 0; box-sizing: border-box; background: var(--bg)">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; z-index: 3">
+<div class="shd"><div class="nm-navcard" style="background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden">
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid var(--line); height: 44px">
+<a href="index.html" aria-label="네모과학 홈" style="width: 44px; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; border: 3px solid var(--ink); box-sizing: border-box; position: relative"><span style="position: absolute; right: 1px; bottom: 1px; width: 5px; height: 5px; border-radius: 2px; background: var(--acc)"></span></span></a>
+<span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">{{ site.name }}</span>
+<a href="tel:{{ site.tel }}" aria-label="전화 상담 {{ site.phone }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a href="about.html#location" aria-label="오시는 길 · {{ site.place }}" style="width: 44px; height: 44px; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><rect x="10" y="8" width="4" height="4"/></svg></a><details class="nm-m nm-m-home"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="nm-panel shd" aria-label="모바일 메뉴"><div class="nm-panel-in"><template data-sc="for" list="{{ site.pages }}" as="p"><a href="{{ p.href }}" aria-current="{{ p.current }}"><span aria-hidden="true"></span>{{ p.label }}</a></template><a class="nm-panel-cta" href="apply.html">상담 신청 →</a><a class="nm-panel-tel num" href="tel:{{ site.tel }}">전화 {{ site.phone }}</a></div></nav></details>
+</div>
+<nav class="nm-tabs" aria-label="주 메뉴" style="display: grid; grid-template-columns: repeat({{ site.cols }}, minmax(0, 1fr))"><template data-sc="for" list="{{ site.menu }}" as="t"><template data-sc="if" value="{{ t.drop }}"><button type="button" class="nm-tab" data-nm-tab="{{ t.key }}" aria-expanded="false" aria-current="{{ t.current }}">{{ t.label }}</button></template><template data-sc="if" value="{{ t.link }}"><a class="nm-tab nm-tab-cta" href="{{ t.link }}" aria-current="{{ t.current }}">{{ t.label }}</a></template></template></nav>
+</div></div>
+<template data-sc="for" list="{{ site.drops }}" as="t"><div class="shd" data-nm-drop="{{ t.key }}" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 5"><div style="background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat({{ site.cols }}, minmax(0, 1fr))"><div class="nm-col" data-first="{{ t.first }}" style="grid-column: {{ t.n }} / span 1"><template data-sc="for" list="{{ t.items }}" as="m"><a class="nm-item" href="{{ m.href }}"><span aria-hidden="true"></span>{{ m.label }}</a></template></div></div></div></template>
+</div>
+</div>
+</section>
+<main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; align-items: end; border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--acc)"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--acc); flex-shrink: 0"></span>안내</span>
+<h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">개인정보처리방침</h1></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 18px; line-height: 1.7; color: var(--mute)">상담 신청과 뉴스레터에서 받는 정보를 어떻게 쓰고 지키는지 알려드립니다.</p></div>
+</section>
+<section style="max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 104px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">{{ site.name }}(이하 "학원")은 「개인정보 보호법」에 따라 학부모님과 학생의 개인정보를 보호하고, 관련 문의를 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">1. 처리하는 개인정보와 목적</h2><ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--ink-2)"><li><strong>상담 신청</strong> · 학생 이름, 학년, 배운 단계, 학부모님 연락처 · 상담 일정 안내와 상담 진행</li><li><strong>뉴스레터 구독</strong> · 이메일 주소 · 네모 레터 발송</li></ul><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">홈페이지는 위 항목 외의 개인정보를 받지 않으며, 회원가입이나 로그인 기능이 없습니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">2. 보유 및 이용 기간</h2><ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--ink-2)"><li>상담 신청 정보: 상담을 마친 날부터 1년. 등록한 경우 재원 기간 동안 보관합니다.</li><li>뉴스레터 이메일: 구독을 해지할 때까지</li><li>기간이 지나거나 목적을 이루면 지체 없이 파기합니다. 다른 법령에 따라 보관해야 하는 경우에는 그 기간 동안 따로 보관합니다.</li></ul><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">3. 만 14세 미만 아동의 개인정보</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">만 14세 미만 학생의 정보는 학부모님(법정대리인)의 동의를 받아 수집합니다. 상담 신청은 학부모님이 직접 하시는 것을 원칙으로 합니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">4. 제3자 제공과 처리 위탁</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">학원은 개인정보를 다른 곳에 제공하지 않습니다. 개인정보 처리를 외부에 맡기는 경우(예: 신청서 접수·메일 발송 서비스) 맡는 곳과 업무 내용을 이 방침에 알린 뒤 진행합니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">5. 파기 절차와 방법</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">전자 파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄하거나 소각합니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">6. 정보주체의 권리</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">학부모님과 학생은 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지를 요청하실 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다. 뉴스레터는 메일 하단에서 언제든 구독을 해지할 수 있습니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">7. 안전성 확보 조치</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">수집한 개인정보는 담당자만 볼 수 있도록 관리하고, 필요한 기간이 지나면 바로 파기합니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">8. 자동 수집 장치</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">홈페이지는 방문 기록을 분석하는 쿠키를 쓰지 않습니다. 다만 오시는 길의 지도(Google 지도)와 글꼴(Google Fonts)을 불러올 때 Google이 자체 방침에 따라 접속 정보를 처리할 수 있습니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">9. 개인정보 보호책임자</h2><ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--ink-2)"><li>책임자: 주광호 원장</li><li>연락처: <a class="num" href="tel:{{ site.tel }}" style="color: var(--acc); font-weight: 700">{{ site.phone }}</a></li></ul><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">개인정보 침해에 대한 상담이 필요하시면 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr)나 개인정보분쟁조정위원회(1833-6972, kopico.go.kr)에 문의하실 수 있습니다.</p><h2 style="margin-top: 20px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">10. 시행일</h2><p style="font-size: 16px; line-height: 1.8; color: var(--ink-2)">이 방침은 2026년 12월 5일부터 적용합니다.</p>
+</section>
+</main>
+
+
+<footer style="width: 100%; background: var(--ink); color: var(--mute-4); font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: var(--bg); font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--bg); box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: var(--acc-bright)"></span></span>{{ site.name }}</span><a href="about.html#location" style="color: inherit">{{ site.address }} · 오시는 길</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--bg); font-weight: 700">상담 문의</span><span class="num">{{ site.phone }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><a href="curriculum.html" style="color: var(--mute-7)">커리큘럼</a><a href="class.html" style="color: var(--mute-7)">수업 방식</a><a href="high.html" style="color: var(--mute-7)">고등부 · 입시</a><a href="letter.html" style="color: var(--mute-7)">네모 레터</a><a href="apply.html" style="color: var(--mute-7)">상담 신청</a><a href="privacy.html" style="color: var(--mute-7)">개인정보처리방침</a></div>
+</div>
+</footer>
+
+</template>
+</body>
+</html>

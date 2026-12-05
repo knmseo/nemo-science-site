@@ -37,7 +37,7 @@ const POSTS = [
 const CATS = ['전체', '공부법', '입시', '학원 소식'];
 const catStyle = (c) => 'display: inline-flex; align-items: center; height: 26px; padding: 0 10px; font-size: 13px; font-weight: 800; ' + (c === '입시' ? 'background: var(--ink); color: var(--bg)' : c === '학원 소식' ? 'background: var(--panel-2); color: var(--ink)' : 'background: var(--acc-soft-3); color: var(--acc)');
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { cat: '전체', post: null, email: '', sub: 'idle', emailErr: '' }; }
+  constructor(p) { super(p); this.state = { cat: '전체', post: null, email: '', sub: 'idle', emailErr: '', nlAgree: false }; }
   componentDidMount() {
     this._hash = () => { const h = location.hash.slice(1); const hit = POSTS.find((x) => x.id === h); this.setState({ post: hit ? h : null }); };
     window.addEventListener('hashchange', this._hash);
@@ -66,7 +66,8 @@ class Component extends DCLogic {
       if (this.state.sub !== 'idle') return;
       const e = (this.state.email || '').trim();
       const err = !e ? '이메일을 입력해 주세요.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? '이메일 형식을 확인해 주세요. 예: parent@example.com' : '';
-      if (err) { this.setState({ emailErr: err }); return; }
+      const err2 = err || (this.state.nlAgree ? '' : '이메일 수집·이용에 동의해 주세요.');
+      if (err2) { this.setState({ emailErr: err2 }); return; }
       this.setState({ sub: 'sending', emailErr: '' });
       setTimeout(() => this.setState({ sub: 'done' }), 1000);
     };
@@ -78,6 +79,7 @@ class Component extends DCLogic {
       back: () => { history.pushState('', document.title, location.pathname + location.search); this.setState({ post: null }); window.scrollTo(0, 0); },
       email: s.email, onEmail: (e) => this.setState({ email: e.target.value, emailErr: '' }), emailStyle: field,
       emailErr: !!s.emailErr, emailErrText: s.emailErr,
+      nlAgree: s.nlAgree, onNlAgree: (e) => this.setState({ nlAgree: e.target.checked, emailErr: '' }),
       subscribe, subLabel: s.sub === 'sending' ? '신청 중…' : '구독하기',
       subDone: s.sub === 'done', subOpen: s.sub !== 'done',
       subDoneText: (s.email || '').trim() + ' 주소로 다음 호부터 보내드립니다.',
