@@ -37,7 +37,18 @@
     ['location', '오시는 길', 'about.html#location']
   ];
 
+  // 공지: ['분류', '제목', '날짜', '내용']. 홈 오른쪽 공지사항(위에서 4개)과 공지 페이지가 같이 씁니다.
+  //   분류 색: 상담·특강·시험·안내 (그 외 분류는 회색)
+  const NOTICES = [
+    ['상담', '[신규 원생 상담 일정]', '—', '[내용 — 학원 확인 후 작성]'],
+    ['특강', '[방학 특강 안내]', '—', '[내용 — 학원 확인 후 작성]'],
+    ['시험', '[고등부 내신 대비 일정]', '—', '[내용 — 학원 확인 후 작성]'],
+    ['안내', '[휴원 일정]', '—', '[내용 — 학원 확인 후 작성]']
+  ];
+
   // ---- 아래는 고칠 필요 없습니다 ----
+  const TAG = { '상담': 'background: var(--acc-soft-4); color: var(--acc)', '특강': 'background: var(--violet-soft); color: var(--violet)',
+    '시험': 'background: var(--warn-soft); color: var(--warn)', '안내': 'background: var(--line-2); color: var(--ink-4)' };
   const here = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   window.SITE = {
     name: NAME, phone: PHONE, tel: PHONE.replace(/-/g, ''), place: PLACE, address: ADDRESS,
@@ -52,4 +63,6 @@
     pages: PAGES.map(([key, label, href]) => ({ key, label, href, current: key === here ? 'page' : false }))
   };
   window.SITE.drops = window.SITE.menu.filter((m) => m.drop);
+  window.SITE.notices = NOTICES.map(([tag, title, date, body]) => ({ tag, title, date, body,
+    tagStyle: 'justify-self: start; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; ' + (TAG[tag] || 'background: var(--line-2); color: var(--ink-4)') }));
 }

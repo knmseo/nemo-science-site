@@ -3,12 +3,7 @@
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { open: 0 }; }
   renderVals() {
-    const N = [
-      ['상담', '[신규 원생 상담 일정]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['특강', '[방학 특강 안내]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['시험', '[고등부 내신 대비 일정]', '—', '[내용 — 학원 확인 후 작성]'],
-      ['안내', '[휴원 일정]', '—', '[내용 — 학원 확인 후 작성]']
-    ];
+    const N = (window.SITE.notices || []).map((n) => [n.tag, n.title, n.date, n.body]);  // 공지 목록은 js/site.js의 NOTICES
     const o = this.state.open;
     return { items: N.map(([k, title, meta, body], i) => ({ k, title, meta, body, isOpen: o === i, open: o === i ? 'true' : 'false',
       toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),
