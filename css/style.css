@@ -115,7 +115,6 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  .nm-hero a[aria-label="공지사항"]{top:12px!important;left:12px!important;right:12px!important}
  .nm-hero [style*="left: 32px; right: 32px; bottom: 28px"]{left:20px!important;right:20px!important;bottom:20px!important;gap:18px!important}
  .nm-hero h1{font-size:clamp(48px,15vw,68px)!important}
- .nm-hero [style*="left: 32px"] > a{width:100%;justify-content:center;box-sizing:border-box}
  .nm-cta{padding:24px 20px!important;gap:20px!important}
  .nm-cta strong{font-size:24px!important}
  .nm-cta>span:last-child{width:100%;display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important}
