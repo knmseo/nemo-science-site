@@ -42,7 +42,7 @@
   window.SITE = {
     name: NAME, phone: PHONE, tel: PHONE.replace(/-/g, ''), place: PLACE, address: ADDRESS,
     road: ROAD, building: BUILDING, subway: SUBWAY,
-    mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent(ROAD) + '&z=17&output=embed',
+    mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent(ROAD) + '&z=17&hl=ko&output=embed',
     naverMap: 'https://map.naver.com/p/search/' + encodeURIComponent(ROAD),
     kakaoMap: 'https://map.kakao.com/link/search/' + encodeURIComponent(ROAD),
     menu: MENU.map((m, i) => ({ key: 't' + i, label: m.tab, n: i + 1, first: i === 0,
