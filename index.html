@@ -6,11 +6,11 @@
 <title>주광호샘의 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=25">
-<script defer src="js/site.js?v=25"></script>
-<script defer src="js/runtime.js?v=25"></script>
-<script defer src="js/index.js?v=25"></script>
-<script defer src="js/nav.js?v=25"></script>
+<link rel="stylesheet" href="css/style.css?v=27">
+<script defer src="js/site.js?v=27"></script>
+<script defer src="js/runtime.js?v=27"></script>
+<script defer src="js/index.js?v=27"></script>
+<script defer src="js/nav.js?v=27"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -57,7 +57,7 @@
 </div>
 <a class="shd nm-cta" href="apply.html" style="flex: none; aspect-ratio: 1 / 1; background: var(--acc); color: var(--bg); border-radius: 18px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; overflow: hidden">
 <strong style="font-size: 30px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25">원장님이 직접 <br>상담합니다</strong>
-<span style="display: flex; flex-direction: column; gap: 12px"><span style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); color: var(--acc); font-size: 18px; font-weight: 800; padding: 18px 20px; border-radius: 14px">상담 신청 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="num" style="font-size: 15px; font-weight: 700; color: var(--acc-soft)">전화 {{ site.phone }}</span></span>
+<span style="display: flex; flex-direction: column; gap: 12px"><span style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); color: var(--acc); font-size: 18px; font-weight: 800; padding: 18px 20px; border-radius: 14px"><span class="nm-cta-label">상담 신청</span><span class="nm-cta-mlabel">원장님이 직접 상담합니다</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="num" style="font-size: 15px; font-weight: 700; color: var(--acc-soft)">전화 {{ site.phone }}</span></span>
 </a>
 </div>
 
@@ -85,11 +85,10 @@
 
 
 <footer style="width: 100%; background: var(--ink); color: var(--mute-4); font-size: 14px">
-<div class="nm-foot" style="max-width: 1400px; margin: 0 auto; box-sizing: border-box; padding: 48px 12px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; color: var(--bg); font-weight: 800; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--bg); box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 2px; background: var(--acc-bright)"></span></span>{{ site.name }}</span><a href="about.html#location" style="color: inherit">{{ site.address }} · 오시는 길</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--bg); font-weight: 700">상담 문의</span><span class="num">{{ site.phone }}</span></div>
-<nav class="nm-foot-tabs" aria-label="사이트 메뉴" style="grid-column: 1 / -1"><template data-sc="for" list="{{ site.menu }}" as="t"><a class="{{ t.cls }}" href="{{ t.link }}">{{ t.label }}</a></template></nav>
-<a href="privacy.html" style="grid-column: 1 / -1; color: var(--mute-7); font-size: 13px">개인정보처리방침</a>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start"><template data-sc="for" list="{{ site.menu }}" as="t"><a href="{{ t.link }}" style="color: var(--mute-7)">{{ t.label }}</a></template><a href="privacy.html" style="color: var(--mute-7)">개인정보처리방침</a></div>
 </div>
 </footer>
 

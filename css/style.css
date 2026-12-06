@@ -230,13 +230,12 @@ body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)
 @media (max-width: 600px){
  .nm-bento>.nm-side{display:contents!important}
  .nm-bento>.nm-side>.nm-cta{order:-2}
- .nm-bento>.nm-hero{order:-1;height:clamp(220px,calc(100svh - 420px),340px)!important}
+ .nm-bento>.nm-hero{order:-1;height:clamp(300px,calc(100svh - 300px),480px)!important}
+ /* 상담 상자는 초록 버튼 한 줄로: "원장님이 직접 상담합니다 →" */
+ .nm-cta{padding:0!important;gap:0!important}
+ .nm-cta>strong,.nm-cta .num{display:none!important}
+ .nm-cta>span:last-child>span:first-child{background:transparent!important;color:var(--bg)!important;padding:20px 22px!important;font-size:17px!important}
+ .nm-cta-label{display:none}
+ .nm-cta-mlabel{display:inline!important}
 }
-
-/* ===== 푸터 메뉴: 위 메뉴 카드와 같은 탭 모양 (어두운 바탕용) ===== */
-.nm-foot-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;padding:8px;border-radius:18px;background:rgba(255,255,255,.06)}
-.nm-foot-tabs .nm-tab{min-height:40px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--mute-7);font-size:13px}
-.nm-foot-tabs .nm-tab:not(.nm-tab-cta):hover{background:rgba(255,255,255,.16);color:var(--bg)}
-.nm-foot-tabs .nm-tab.nm-tab-cta{background:var(--acc);color:var(--bg)}
-.nm-foot-tabs .nm-tab[aria-current]:not(.nm-tab-cta){background:rgba(255,255,255,.08);color:var(--mute-7)}
-@media (max-width: 600px){.nm-foot-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-foot-tabs .nm-tab-cta{grid-column:1 / -1}}
+.nm-cta-mlabel{display:none}
