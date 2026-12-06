@@ -207,7 +207,8 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 .nm-tabs{gap:6px;padding:8px;background:#E7EAEE}
 .nm-tab{min-height:40px;border-left:0!important;border-radius:10px;background:#D8DDE3;color:var(--ink-4)}
 .nm-tab:not(.nm-tab-cta):hover{background:#CDD3DA}
-.nm-tab[aria-current]:not(.nm-tab-cta){background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.nm-tab[aria-current]{box-shadow:none!important}
+.nm-tab[aria-current]:not(.nm-tab-cta){background:var(--bg);color:var(--ink)}
 .nm-tab.nm-tab-cta{background:var(--acc);color:var(--bg)}
 .nm-tab.nm-tab-cta:hover{background:var(--acc-dark)}
 @media (max-width: 900px){
