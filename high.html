@@ -6,11 +6,11 @@
 <title>수업 소개 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=35">
-<script defer src="js/site.js?v=35"></script>
-<script defer src="js/runtime.js?v=35"></script>
-<script defer src="js/high.js?v=35"></script>
-<script defer src="js/nav.js?v=35"></script>
+<link rel="stylesheet" href="css/style.css?v=36">
+<script defer src="js/site.js?v=36"></script>
+<script defer src="js/runtime.js?v=36"></script>
+<script defer src="js/high.js?v=36"></script>
+<script defer src="js/nav.js?v=36"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -52,7 +52,7 @@
 <ul class="nm-tt-list" aria-label="주간 시간표 (예시, 요일별)" style="list-style: none; margin: 0; padding: 0; display: none; flex-direction: column; border-top: 1px solid var(--ink)">
 <template data-sc="for" list="{{ ttByDay }}" as="d" hint-placeholder-count="6"><li style="display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line)">
 <strong style="{{ d.style }}">{{ d.name }}</strong>
-<span style="display: flex; flex-direction: column; gap: 10px"><template data-sc="for" list="{{ d.items }}" as="c" hint-placeholder-count="2"><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="{{ c.swatch }}"></span><span style="font-size: 15px; font-weight: 700">{{ c.title }}</span><span class="num" style="margin-left: auto; font-size: 14px; color: var(--mute)">{{ c.time }}</span></span></template></span>
+<span style="display: flex; flex-direction: column; gap: 10px"><template data-sc="for" list="{{ d.items }}" as="c" hint-placeholder-count="2"><span style="{{ c.row }}"><span aria-hidden="true" style="{{ c.swatch }}"></span><span style="font-size: 15px; font-weight: 700">{{ c.title }}</span><span class="num" style="margin-left: auto; font-size: 14px; color: var(--mute)">{{ c.time }}</span></span></template></span>
 </li></template>
 </ul>
 </section>
