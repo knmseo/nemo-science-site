@@ -184,7 +184,7 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 .nm-tab{display:flex;align-items:center;justify-content:center}.nm-tab:not(.nm-tab-cta):hover{background:var(--panel)}
 .nm-tab-cta{display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--bg)}.nm-tab-cta:hover{background:var(--acc-dark)}.nm-tab-cta[aria-current]{box-shadow:inset 0 -3px 0 var(--acc-night)}
 /* 메뉴에서 섹션으로 이동할 때 위쪽 여백 (휴대폰은 고정 메뉴 높이만큼) */
-#app [id]{scroll-margin-top:16px}
+#app [id]{scroll-margin-top:160px}
 @media (max-width: 900px){#app [id]{scroll-margin-top:72px}}
 
 /* ===== 수업 소개: 신규 원생 / 고2·고3 상자 (누르면 초록색이 옮겨감) ===== */
@@ -218,3 +218,6 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  .nm-m-home summary{width:48px;height:56px}
  .nm-navcard>div:first-child>span{font-size:15px!important;padding:0 12px!important;white-space:nowrap;min-width:0;overflow:hidden}
 }
+
+/* ===== 상단 메뉴 카드: 데스크톱에서도 화면 맨 위에 붙어 있게 ===== */
+.nm-homenav{position:sticky!important;top:0;z-index:40!important}
