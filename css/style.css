@@ -194,7 +194,7 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 
 /* ===== 홈 (데스크톱): 메뉴와 첫 줄, 사진과 오른쪽 상자, 첫 줄과 아래 상자 사이 여백 ===== */
 @media (min-width:901px){
- .nm-bento{column-gap:40px!important;margin-top:36px;grid-template-rows:repeat(3,212px)!important}
+ .nm-bento{column-gap:40px!important;margin-top:10px;grid-template-rows:repeat(3,212px)!important}
  .nm-bento>.nm-cur,.nm-bento>.nm-class{margin-top:28px}
 }
 
