@@ -221,3 +221,10 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 
 /* ===== 상단 메뉴 카드: 데스크톱에서도 화면 맨 위에 붙어 있게 ===== */
 .nm-homenav{position:sticky!important;top:0;z-index:40!important}
+
+/* ===== 휴대폰 홈 첫 화면: 상담 → 사진 → 공지사항(제목까지) 이 한 화면에 ===== */
+@media (max-width: 600px){
+ .nm-bento>.nm-side{display:contents!important}
+ .nm-bento>.nm-side>.nm-cta{order:-2}
+ .nm-bento>.nm-hero{order:-1;height:clamp(220px,calc(100svh - 420px),340px)!important}
+}
