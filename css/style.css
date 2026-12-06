@@ -260,3 +260,37 @@ body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)
  #app .nm-notice,#app .nm-bento>a,#app .nm-side>a{outline:2px solid transparent!important;outline-offset:0!important;transition:outline-color .2s}
  #app .nm-notice:hover,#app .nm-bento>a:hover,#app .nm-side>a:hover{outline-color:#FFFFFF!important;text-decoration:none}
 }
+
+/* ===== 휴대폰 전용 (≤600px): 학원 소개 · 커리큘럼 · 수업 방식 · 수업 소개 ===== */
+@media (max-width: 600px){
+ /* 학원 소개: 주광호 카드를 위로, 인용문은 상자 없이 검은 글씨로 */
+ .nm-aboutgrid>.shd:last-child{order:-1}
+ .nm-aboutgrid>.shd:first-child::before{display:none}
+ .nm-aboutgrid figure{background:transparent!important;color:var(--ink)!important;padding:8px 4px 0!important;gap:20px!important}
+ .nm-aboutgrid figure blockquote>span{color:var(--ink)!important}
+ .nm-aboutgrid figcaption span span span{color:var(--mute)!important}
+ /* 커리큘럼: 단계 선택을 가로 세 칸으로, 낮게 */
+ .nm-road{padding:20px 14px 14px!important;gap:14px!important}
+ .nm-road>div:first-child{font-size:14px!important}
+ .nm-road-ol{flex-direction:row!important;gap:8px}
+ .nm-road-ol>li{flex:1;min-width:0;display:flex}
+ .nm-road-ol>li>span[aria-hidden]{display:none!important}
+ .nm-road-ol button{margin:0!important;padding:12px 8px 10px!important;gap:4px!important;border-radius:12px!important;background:rgba(255,255,255,.06)!important;height:100%;transition:background .2s,box-shadow .2s}
+ .nm-road-ol button[aria-pressed="true"]{background:rgba(63,211,154,.14)!important;box-shadow:inset 0 0 0 1.5px var(--acc-bright)}
+ .nm-road-ol button>strong{font-size:16px!important;letter-spacing:-0.03em}
+ .nm-road-ol button>span:nth-child(2){font-size:12px!important;line-height:1.35;text-wrap:balance}
+ .nm-road-ol button>span:last-child{margin-top:auto!important}
+ /* 수업 방식: 4단계를 2×2 작은 칸으로 */
+ .nm-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nm-steps>li{aspect-ratio:auto!important;min-height:0!important;padding:16px 14px!important;gap:14px;justify-content:flex-start!important}
+ .nm-steps>li>.num{width:32px!important;height:32px!important;border-radius:8px!important;font-size:13px}
+ .nm-steps>li strong{font-size:18px!important}
+ .nm-steps>li strong+span{font-size:13px!important;line-height:1.5!important}
+ /* 수업 소개: 시간표는 목록형, 신규 원생 | 고2·고3 은 나란히 작게 */
+ .nm-tt-grid{display:none}
+ .nm-tt-list{display:flex!important}
+ .nm-tilebox{flex-direction:row!important}
+ .nm-tilebox>.nm-tile{flex:1;min-width:0;aspect-ratio:auto!important;padding:16px 14px!important;min-height:112px;gap:12px}
+ .nm-tilebox>.nm-tile strong{font-size:16px!important;line-height:1.35!important;letter-spacing:-0.02em!important}
+ .nm-tilebox>.nm-tile>span{font-size:12px!important}
+}

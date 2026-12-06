@@ -43,6 +43,9 @@ class Component extends DCLogic {
         'grid-column: ' + (d + 2) + '; grid-row: ' + (k * 2 + 2) + ' / span 2; border-left: 1px solid var(--line)' + (k ? '; border-top: 1px dashed var(--line)' : ''))),
       ttBlocks: TT.map(([d, a, z, title, kind]) => ({ title, time: a + '–' + z,
         style: 'grid-column: ' + (d + 2) + '; grid-row: ' + row(a) + ' / ' + row(z) + '; margin: 3px 4px; padding: 8px 10px; border-radius: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; z-index: 1; ' + KIND[kind][1] })),
+      // 휴대폰용 목록형 시간표: 요일별로 반과 시간
+      ttByDay: DAYS.map((name, d) => ({ name, style: 'font-size: 16px; font-weight: 800; line-height: 22px' + (d === 5 ? '; color: var(--acc)' : ''),
+        items: TT.filter((t) => t[0] === d).map(([, a, z, title, kind]) => ({ title, time: a + '–' + z, swatch: 'width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; ' + KIND[kind][1] })) })),
       ttKinds: Object.keys(KIND).map((k) => ({ name: KIND[k][0], swatch: 'width: 14px; height: 14px; border-radius: 4px; display: inline-block; ' + KIND[k][1] }))
     };
     // 신규 원생 / 고2·고3 상자: 누른 쪽이 초록색이 됩니다 (보여주기용, 이동 없음)
