@@ -254,6 +254,6 @@ body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)
 }
 /* 홈 큰 상자들은 테두리를 상자에 딱 붙게 */
 @media (min-width:901px) and (hover:hover){
- #app .nm-notice,#app .nm-bento>a{outline:2px solid transparent;outline-offset:0;transition:outline-color .2s}
- #app .nm-notice:hover,#app .nm-bento>a:hover{outline-color:var(--ink);text-decoration:none}
+ #app .nm-notice,#app .nm-bento>a,#app .nm-side>a{outline:2px solid transparent!important;outline-offset:0!important;transition:outline-color .2s}
+ #app .nm-notice:hover,#app .nm-bento>a:hover,#app .nm-side>a:hover{outline-color:#FFFFFF!important;text-decoration:none}
 }
