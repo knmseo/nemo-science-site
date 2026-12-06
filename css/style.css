@@ -196,3 +196,23 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  .nm-bento{column-gap:40px!important;margin-top:36px;grid-template-rows:repeat(3,212px)!important}
  .nm-bento>.nm-cur,.nm-bento>.nm-class{margin-top:28px}
 }
+
+/* ===== 상단 메뉴 카드: 윗줄을 높게, 아래 메뉴는 어두운 띠 위의 작은 탭으로 ===== */
+.nm-navcard>div:first-child{height:64px!important}
+.nm-navcard>div:first-child>a{width:64px!important;height:auto!important}
+.nm-navcard>div:first-child>a:first-child>span{width:24px!important;height:24px!important;border-radius:7px!important;border-width:3.5px!important}
+.nm-navcard>div:first-child>a:first-child>span>span{width:7px!important;height:7px!important;right:2px!important;bottom:2px!important}
+.nm-navcard>div:first-child>a svg{width:20px;height:20px}
+.nm-navcard>div:first-child>span{font-size:19px!important;padding:0 20px!important}
+.nm-tabs{gap:6px;padding:8px;background:#E7EAEE}
+.nm-tab{min-height:40px;border-left:0!important;border-radius:10px;background:#D8DDE3;color:var(--ink-4)}
+.nm-tab:not(.nm-tab-cta):hover{background:#CDD3DA}
+.nm-tab[aria-current]:not(.nm-tab-cta){background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.nm-tab.nm-tab-cta{background:var(--acc);color:var(--bg)}
+.nm-tab.nm-tab-cta:hover{background:var(--acc-dark)}
+@media (max-width: 900px){
+ .nm-navcard>div:first-child{height:56px!important}
+ .nm-navcard>div:first-child>a{width:48px!important}
+ .nm-m-home summary{width:48px;height:56px}
+ .nm-navcard>div:first-child>span{font-size:15px!important;padding:0 12px!important;white-space:nowrap;min-width:0;overflow:hidden}
+}
