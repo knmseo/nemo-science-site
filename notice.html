@@ -6,11 +6,11 @@
 <title>공지 · 네모과학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=31">
-<script defer src="js/site.js?v=31"></script>
-<script defer src="js/runtime.js?v=31"></script>
-<script defer src="js/notice.js?v=31"></script>
-<script defer src="js/nav.js?v=31"></script>
+<link rel="stylesheet" href="css/style.css?v=32">
+<script defer src="js/site.js?v=32"></script>
+<script defer src="js/runtime.js?v=32"></script>
+<script defer src="js/notice.js?v=32"></script>
+<script defer src="js/nav.js?v=32"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -45,9 +45,9 @@
 <span style="font-size: 14px; color: var(--mute)">{{ n.meta }}</span>
 <span style="{{ n.icon }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
 </button>
-<template data-sc="if" value="{{ n.isOpen }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 0 0 28px 72px; font-size: 16px; line-height: 1.75; color: var(--ink-4); white-space: pre-line; animation: drop .35s cubic-bezier(.2,.7,.2,1) both">{{ n.body }}</div>
-</template>
+<div aria-hidden="{{ n.hidden }}" style="{{ n.panel }}"><div style="overflow: hidden; min-height: 0">
+<div style="padding: 0 0 28px 72px; font-size: 16px; line-height: 1.75; color: var(--ink-4); white-space: pre-line">{{ n.body }}</div>
+</div></div>
 </div>
 </template>
 </div></section>
