@@ -221,6 +221,10 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
 
 /* ===== 상단 메뉴 카드: 데스크톱에서도 화면 맨 위에 붙어 있게 ===== */
 .nm-homenav{position:sticky!important;top:0;z-index:40!important}
+/* 메뉴 카드 뒤에 띠(배경)를 두지 않고 카드만 떠 있게: 스크롤할 때 아래 내용이 띠 끝에서 잘려 보이지 않습니다 */
+.nm-homenav{background:transparent!important;pointer-events:none}
+.nm-homenav>*{pointer-events:auto}
+body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)}
 
 /* ===== 휴대폰 홈 첫 화면: 상담 → 사진 → 공지사항(제목까지) 이 한 화면에 ===== */
 @media (max-width: 600px){
