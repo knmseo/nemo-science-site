@@ -240,8 +240,20 @@ body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)
 }
 .nm-cta-mlabel{display:none}
 
-/* ===== 홈 상자: 마우스를 올리면 테두리만 (움직이지 않음) ===== */
+/* ===== 마우스 반응 (사이트 전체, 움직임 없음)
+   - 누를 수 있는 상자(배경이 있는 링크·버튼): 마우스를 올리면 검은 테두리
+   - 글자 링크와 펼치는 목록의 제목: 밑줄 ===== */
+@media (hover:hover){
+ #app a[style*="background"]:not([style*="background: none"]),#app button[style*="background"]:not([style*="background: none"]){outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+ #app a[style*="background"]:not([style*="background: none"]):hover,#app button[style*="background"]:not([style*="background: none"]):hover{outline-color:var(--ink)}
+ #app a:not([style*="background"]):not(.nm-tab):hover,footer a:hover{text-decoration:underline;text-underline-offset:3px}
+ #app a:not([style*="background"]):not(.nm-tab):hover:has(>span){text-decoration:none}
+ #app a:not([style*="background"]):not(.nm-tab):hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
+ #app button[aria-expanded]:hover>span:nth-child(2){text-decoration:underline;text-underline-offset:3px}
+ .nm-cur:hover .nm-more,.nm-class:hover .nm-more,.nm-high:hover .nm-more{text-decoration:underline;text-underline-offset:3px}
+}
+/* 홈 큰 상자들은 테두리를 상자에 딱 붙게 */
 @media (min-width:901px) and (hover:hover){
- .nm-notice,.nm-cta,.nm-cur,.nm-class,.nm-high{outline:2px solid transparent;outline-offset:0;transition:outline-color .2s}
- .nm-notice:hover,.nm-cta:hover,.nm-cur:hover,.nm-class:hover,.nm-high:hover{outline-color:var(--ink)}
+ #app .nm-notice,#app .nm-bento>a{outline:2px solid transparent;outline-offset:0;transition:outline-color .2s}
+ #app .nm-notice:hover,#app .nm-bento>a:hover{outline-color:var(--ink);text-decoration:none}
 }
