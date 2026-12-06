@@ -22,7 +22,7 @@
     { tab: '커리큘럼', link: 'curriculum.html', pages: ['curriculum'] },
     { tab: '수업 방식', link: 'class.html', pages: ['class'] },
     { tab: '수업 소개', link: 'high.html', pages: ['high'] },
-    { tab: '소식', link: 'notice.html', pages: ['notice', 'letter'] },
+    { tab: '공지사항', link: 'notice.html', pages: ['notice', 'letter'] },
     { tab: '상담 신청', link: 'apply.html', pages: ['apply'], cta: true }
   ];
 
