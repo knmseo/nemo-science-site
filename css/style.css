@@ -113,6 +113,7 @@ nav[aria-label="주 메뉴"] button{outline:none!important}
  .nm-hero{height:min(560px,calc(100svh - 80px))}
  .nm-hero [style*="left: 32px; right: 32px; bottom: 28px"]{left:20px!important;right:20px!important;bottom:20px!important;gap:18px!important}
  .nm-hero h1{font-size:clamp(36px,10.5vw,52px)!important}
+ .nm-side>.nm-cta{order:-1}
  .nm-cta{aspect-ratio:auto!important;padding:24px 20px!important;gap:18px!important}
  .nm-cta strong{font-size:24px!important}
  .nm-cta strong br{display:none}
