@@ -239,3 +239,9 @@ body:has(.nm-homenav[style*="background: var(--panel)"]){background:var(--panel)
  .nm-cta-mlabel{display:inline!important}
 }
 .nm-cta-mlabel{display:none}
+
+/* ===== 홈 상자: 마우스를 올리면 테두리만 (움직이지 않음) ===== */
+@media (min-width:901px) and (hover:hover){
+ .nm-notice,.nm-cta,.nm-cur,.nm-class,.nm-high{outline:2px solid transparent;outline-offset:0;transition:outline-color .2s}
+ .nm-notice:hover,.nm-cta:hover,.nm-cur:hover,.nm-class:hover,.nm-high:hover{outline-color:var(--ink)}
+}
