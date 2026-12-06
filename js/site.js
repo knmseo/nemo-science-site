@@ -26,12 +26,7 @@
     { tab: '상담 신청', link: 'apply.html', pages: ['apply'], cta: true }
   ];
 
-  // 휴대폰 메뉴(☰) 목록: ['페이지', '이름', '링크']  (상담 신청 버튼과 전화번호는 목록 아래에 따로 있습니다)
-  const PAGES = [
-    ['index', '홈', 'index.html'], ['about', '원장 소개', 'about.html'], ['curriculum', '커리큘럼', 'curriculum.html'],
-    ['class', '수업 방식', 'class.html'], ['high', '수업 소개', 'high.html'], ['notice', '공지사항', 'notice.html'], ['letter', '네모 레터', 'letter.html'],
-    ['location', '오시는 길', 'about.html#location']
-  ];
+  // 휴대폰 메뉴(☰)는 위 MENU를 그대로 씁니다 (상담 신청은 목록 아래 초록 버튼으로 따로 있습니다).
 
   // 공지: ['분류', '제목', '날짜', '내용']. 홈 오른쪽 공지사항(위에서 4개)과 공지 페이지가 같이 씁니다.
   //   분류 색: 상담·특강·시험·안내 (그 외 분류는 회색)
@@ -55,7 +50,7 @@
     menu: MENU.map((m) => ({ label: m.tab, link: m.link, cls: m.cta ? 'nm-tab nm-tab-cta' : 'nm-tab',
       current: m.pages.includes(here) ? 'page' : false })),
     cols: MENU.length,
-    pages: PAGES.map(([key, label, href]) => ({ key, label, href, current: key === here ? 'page' : false }))
+    pages: MENU.filter((m) => !m.cta).map((m) => ({ label: m.tab, href: m.link, current: m.pages.includes(here) ? 'page' : false }))
   };
   window.SITE.notices = NOTICES.map(([tag, title, date, body]) => ({ tag, title, date, body,
     tagStyle: 'justify-self: start; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; ' + (TAG[tag] || 'background: var(--line-2); color: var(--ink-4)') }));
